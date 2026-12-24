@@ -116,7 +116,7 @@ function App(){
  const [orders,setOrders]=useState(()=>load('js-orders-v2',seedOrders));
  const [toast,setToast]=useState('');
  const [lastOrder,setLastOrder]=useState(null);
- useEffect(()=>{const f=()=>{setRoute(location.hash||'#/');window.scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+ useEffect(()=>{const f=()=>{setRoute(location.hash||'#/');setMenu(false);window.scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
  useEffect(()=>localStorage.setItem('js-products',JSON.stringify(products)),[products]);
  useEffect(()=>localStorage.setItem('js-cart',JSON.stringify(cart)),[cart]);
  useEffect(()=>localStorage.setItem('js-wish',JSON.stringify(wish)),[wish]);
@@ -143,14 +143,14 @@ function App(){
   <div className="topbar">✦ Free delivery on orders above ₹9,999 &nbsp;•&nbsp; COD & UPI available ✦</div>
   <header>
     <a className="logo" href="#/"><span className="mark">જ</span><span>Jalaram <em>Selection</em><small>PREMIUM SAREE STORE • RAJULA</small></span></a>
-    <nav className={menu?'open':''}>
+    <nav className={'main-nav'+(menu?' open':'')} onClick={()=>setMenu(false)}>
       <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/Bridal%20Banarasi">Bridal</a><a href="#/wishlist">Wishlist</a><a href="#/admin">Admin Demo</a>
     </nav>
     <div className="head-icons">
       <button onClick={()=>go('#/shop')} aria-label="Search">{Ic.search}</button>
       <button onClick={()=>go('#/wishlist')} aria-label="Wishlist">{Ic.heart}{wish.length>0&&<b>{wish.length}</b>}</button>
       <button onClick={()=>go('#/cart')} aria-label="Cart">{Ic.bag}{count>0&&<b>{count}</b>}</button>
-      <button className="burger" onClick={()=>setMenu(!menu)} aria-label="Menu">{Ic.menu}</button>
+      <button className="burger" onClick={()=>setMenu(!menu)} aria-label="Menu" aria-expanded={menu}>{menu?<span className="burger-x">✕</span>:Ic.menu}</button>
     </div>
   </header>
   {page}
@@ -502,9 +502,9 @@ function OrderTable({ctx,limit,onSelect,list}){
  return <div className="table-wrap flat"><table className="admin-table">
   <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th><th></th></tr></thead>
   <tbody>{rows.map(o=><tr key={o.id} className="clickable" onClick={()=>onSelect&&onSelect(o)}>
-   <td data-label="Order"><b>#{o.id}</b><br/><small>{o.date}</small></td>
-   <td data-label="Customer">{o.name}<br/><small>{o.city}</small></td>
-   <td data-label="Items" className="t-items">{o.items}</td><td data-label="Payment">{o.pay}</td><td data-label="Total"><b>{fmt(o.total)}</b></td>
+   <td data-label="Order"><span className="t-val"><b>#{o.id}</b><small>{o.date}</small></span></td>
+   <td data-label="Customer"><span className="t-val"><b>{o.name}</b><small>{o.city}</small></span></td>
+   <td data-label="Items" className="t-items"><span className="t-val">{o.items}</span></td><td data-label="Payment"><span className="t-val">{o.pay}</span></td><td data-label="Total"><b>{fmt(o.total)}</b></td>
    <td data-label="Status"><span className={'status-pill s-'+o.status}>{o.status}</span></td>
    <td className="t-action"><span className="view-link">{Ic.eye} View</span></td></tr>)}</tbody></table></div>
 }
