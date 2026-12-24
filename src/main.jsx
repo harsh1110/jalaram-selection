@@ -2,6 +2,7 @@ import React, {useState, useEffect, useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
 import './shop.css';
+import './premium.css';
 
 const IMG=['images/hero.jpg','images/saree2.jpg','images/saree3.jpg','images/saree4.jpg','images/saree5.jpg','images/saree6.jpg','images/saree7.jpg','images/saree8.jpg'];
 const seed=[
@@ -41,6 +42,31 @@ const reviews=[
 ];
 const fmt=n=>'₹'+Number(n).toLocaleString('en-IN');
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
+
+
+const I=({d,size=20,fill})=> <svg width={size} height={size} viewBox="0 0 24 24" fill={fill?'currentColor':'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
+const Ic={
+ search:<I d={<><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></>}/>,
+ heart:<I d={<path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.9 5c1.6 0 3.1.9 4.1 2.3C13 5.9 14.5 5 16.1 5c2.5 0 4.4 2 4.4 4.6 0 3.7-3.5 6.9-8.5 10.9Z"/>}/>,
+ heartFill:<I fill d={<path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.9 5c1.6 0 3.1.9 4.1 2.3C13 5.9 14.5 5 16.1 5c2.5 0 4.4 2 4.4 4.6 0 3.7-3.5 6.9-8.5 10.9Z"/>}/>,
+ bag:<I d={<><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></>}/>,
+ menu:<I d={<path d="M4 7h16M4 12h16M4 17h10"/>}/>,
+ home:<I d={<><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></>}/>,
+ grid:<I d={<><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></>}/>,
+ truck:<I size={26} d={<><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></>}/>,
+ cash:<I size={26} d={<><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></>}/>,
+ phone:<I size={26} d={<><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></>}/>,
+ refresh:<I size={26} d={<><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></>}/>,
+ shield:<I size={26} d={<><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></>}/>,
+ sparkle:<I size={26} d={<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/>}/>,
+ star:<I size={15} fill d={<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8L12 3Z"/>}/>,
+ pin:<I size={18} d={<><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></>}/>,
+ clock:<I size={18} d={<><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></>}/>,
+ filter:<I size={18} d={<path d="M4 6h16M7 12h10M10 18h4"/>}/>,
+ check:<I size={40} d={<path d="m5 12.5 4.5 4.5L19 7.5"/>}/>,
+ trash:<I size={17} d={<><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></>}/>,
+ eye:<I size={18} d={<><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></>}/>,
+};
 
 function App(){
  const [route,setRoute]=useState(location.hash||'#/');
@@ -82,10 +108,10 @@ function App(){
       <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/Bridal%20Banarasi">Bridal</a><a href="#/wishlist">Wishlist</a><a href="#/admin">Admin Demo</a>
     </nav>
     <div className="head-icons">
-      <button onClick={()=>go('#/shop')} aria-label="Search">⌕</button>
-      <button onClick={()=>go('#/wishlist')} aria-label="Wishlist">♡{wish.length>0&&<b>{wish.length}</b>}</button>
-      <button onClick={()=>go('#/cart')} aria-label="Cart">🛍{count>0&&<b>{count}</b>}</button>
-      <button className="burger" onClick={()=>setMenu(!menu)} aria-label="Menu">☰</button>
+      <button onClick={()=>go('#/shop')} aria-label="Search">{Ic.search}</button>
+      <button onClick={()=>go('#/wishlist')} aria-label="Wishlist">{Ic.heart}{wish.length>0&&<b>{wish.length}</b>}</button>
+      <button onClick={()=>go('#/cart')} aria-label="Cart">{Ic.bag}{count>0&&<b>{count}</b>}</button>
+      <button className="burger" onClick={()=>setMenu(!menu)} aria-label="Menu">{Ic.menu}</button>
     </div>
   </header>
   {page}
@@ -99,7 +125,7 @@ function App(){
     <p className="copy">© {new Date().getFullYear()} Jalaram Selection, Rajula. Demo store • Prices illustrative.</p>
   </footer>
   <nav className="mobile-nav">
-    <a href="#/">⌂<span>Home</span></a><a href="#/shop">▦<span>Shop</span></a><a href="#/wishlist">♡<span>Wishlist</span></a><a href="#/cart">🛍<span>Cart{count?` (${count})`:''}</span></a>
+    <a href="#/" >{Ic.home}<span>Home</span></a><a href="#/shop">{Ic.grid}<span>Shop</span></a><a href="#/wishlist">{Ic.heart}<span>Wishlist</span></a><a href="#/cart">{Ic.bag}<span>Cart{count?` (${count})`:''}</span></a>
   </nav>
   {toast&&<div className="toast">{toast}</div>}
  </div>
@@ -110,8 +136,8 @@ function Card({p,addCart,wish,toggleWish,go}){
  return <article className="card">
   <div className="card-img" onClick={()=>go('#/product/'+p.id)}>
     <img src={p.img} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}
-    <button className={'heart'+(wish.includes(p.id)?' on':'')} onClick={e=>{e.stopPropagation();toggleWish(p.id)}} aria-label="Wishlist">♥</button>
-    {p.stock<=5&&<span className="lowstock">Only {p.stock} left</span>}
+    <button className={'heart'+(wish.includes(p.id)?' on':'')} onClick={e=>{e.stopPropagation();toggleWish(p.id)}} aria-label="Wishlist">{wish.includes(p.id)?Ic.heartFill:Ic.heart}</button>
+    {p.stock<=5&&<span className="lowstock">Only {p.stock} left</span>}<span className="quickview">{Ic.eye} Quick View</span>
   </div>
   <div className="card-body"><small>{p.cat} • {p.color}</small>
     <h3 onClick={()=>go('#/product/'+p.id)}>{p.name}</h3>
@@ -132,7 +158,7 @@ function Home(ctx){
     </div>
     <div className="hero-img"><img src={IMG[0]} alt="Premium red Banarasi saree"/><div className="badge">Bridal Edit<br/><b>From ₹4,999*</b></div></div>
   </section>
-  <div className="perks">{[['🚚','Home Delivery','Free above ₹9,999'],['💵','COD Available','Pay at your door'],['📱','UPI Payment','GPay / PhonePe / Paytm'],['↩️','Easy Exchange','Within 7 days*']].map(x=><div key={x[1]}><span>{x[0]}</span><div><b>{x[1]}</b><small>{x[2]}</small></div></div>)}</div>
+  <div className="perks">{[[Ic.truck,'Home Delivery','Free above ₹9,999'],[Ic.cash,'COD Available','Pay at your door'],[Ic.phone,'UPI Payment','GPay / PhonePe / Paytm'],[Ic.refresh,'Easy Exchange','Within 7 days*']].map(x=><div key={x[1]}><span className="perk-ic">{x[0]}</span><div><b>{x[1]}</b><small>{x[2]}</small></div></div>)}</div>
   <section className="section"><p className="eyebrow center">Curated For You</p><h2>Shop by Collection</h2>
     <div className="grid4">{collections.map(c=><a className="cat" href={'#/shop/'+encodeURIComponent(c.name)} key={c.name}><img src={c.img} alt={c.name}/><div><h3>{c.name}</h3><p>{c.desc}</p><span>Shop Now →</span></div></a>)}</div></section>
   <section className="section alt"><p className="eyebrow center">Handpicked Favourites</p><h2>Bestselling Sarees</h2>
@@ -144,12 +170,16 @@ function Home(ctx){
     <p>Jalaram Selection brings premium sarees to the heart of Rajula, Amreli — from bridal Banarasi and pure silk to festive drapes, now with full online shopping.</p>
     <ul className="ticks"><li>Handpicked premium weaves</li><li>Bridal & festive specialists</li><li>Online cart, COD & UPI checkout</li><li>New designs every season</li></ul>
     <a className="btn" href="#/shop">Start Shopping</a></div></section>
-  <section className="section"><p className="eyebrow center">Customer Love</p><h2>What Our Customers Say</h2>
-    <div className="grid3">{reviews.map(r=><blockquote key={r.name}><div className="stars">★★★★★</div><p>“{r.text}”</p><footer><b>{r.name}</b><span>{r.place}</span></footer></blockquote>)}</div></section>
+  <section className="section trust"><p className="eyebrow center">Shop With Confidence</p><h2>Why Customers Trust Us</h2>
+    <div className="grid4 why">
+      {[[Ic.shield,'Quality Checked','Every saree is checked piece by piece before dispatch.'],[Ic.cash,'COD & UPI','Pay cash on delivery or securely via UPI.'],[Ic.truck,'Fast Home Delivery','Delivered to your doorstep across Gujarat.'],[Ic.sparkle,'Premium Collection','Handpicked Banarasi, silk & bridal weaves.']].map(x=><div className="why-card" key={x[1]}><span className="perk-ic big">{x[0]}</span><h3>{x[1]}</h3><p>{x[2]}</p></div>)}
+    </div></section>
+  <section className="section alt"><p className="eyebrow center">Customer Love</p><h2>What Our Customers Say</h2>
+    <div className="grid3">{reviews.map(r=><blockquote key={r.name}><div className="stars">{[1,2,3,4,5].map(i=><span key={i}>{Ic.star}</span>)}</div><p>“{r.text}”</p><footer><b>{r.name}</b><span>{r.place}</span></footer></blockquote>)}</div></section>
   <section className="banner"><img src={IMG[1]} alt="Bridal saree"/><div><p className="eyebrow light">Wedding Season</p><h2 className="left light">Your Bridal Saree Awaits</h2><p>Shop the bridal collection online today.</p><a className="btn gold" href="#/shop/Bridal%20Banarasi">Shop Bridal</a></div></section>
   <section id="visit" className="section split">
     <div><p className="eyebrow">Visit Us</p><h2 className="left">Jalaram Selection</h2>
-    <p className="info">📍 Rajula, Amreli — 36550<br/>🕙 Open All Days<br/>🛍 Online ordering with home delivery</p>
+    <p className="info"><span className="info-line">{Ic.pin} Rajula, Amreli — 36550</span><span className="info-line">{Ic.clock} Open All Days</span><span className="info-line">{Ic.truck} Online ordering with home delivery</span></p>
     <a className="btn" href="https://www.google.com/maps/search/?api=1&query=Rajula+Amreli+Gujarat" target="_blank" rel="noreferrer">Get Directions</a></div>
     <iframe title="Rajula map" src="https://www.google.com/maps?q=Rajula,+Amreli,+Gujarat&output=embed" loading="lazy"></iframe>
   </section>
@@ -169,7 +199,7 @@ function Shop(ctx){
  if(sort==='discount')list=[...list].sort((a,b)=>(1-b.price/b.old)-(1-a.price/a.old));
  return <main className="page"><p className="eyebrow center">Jalaram Selection</p><h2>Shop Sarees</h2>
   <div className="shop-tools">
-    <input className="search" placeholder="🔍 Search saree, silk, Banarasi, colour…" value={q} onChange={e=>setQ(e.target.value)}/>
+    <input className="search" placeholder="Search saree, silk, Banarasi, colour…" value={q} onChange={e=>setQ(e.target.value)}/>
     <select value={sort} onChange={e=>setSort(e.target.value)}>
       <option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option>
       <option value="high">Price: High to Low</option><option value="discount">Discount</option></select>
@@ -193,7 +223,7 @@ function Product(ctx){
  return <main className="page"><p className="crumb"><a href="#/">Home</a> › <a href="#/shop">Shop</a> › {p.cat}</p>
   <div className="pdp"><div className="pdp-img"><img src={p.img} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}</div>
    <div><small className="cat-label">{p.cat}</small><h2 className="left pdp-title">{p.name}</h2>
-    <div className="stars">★★★★★ <span>4.9 (demo reviews)</span></div>
+    <div className="stars">{[1,2,3,4,5].map(i=><span key={i}>{Ic.star}</span>)} <span>4.9 (demo reviews)</span></div>
     <p className="price big">{fmt(p.price)} <s>{fmt(p.old)}</s> <span className="off">{off}% off</span></p>
     <p className="tax">Inclusive of all taxes • Prices illustrative</p>
     <table className="spec"><tbody>
@@ -204,10 +234,10 @@ function Product(ctx){
     <p className="desc">{p.desc}</p>
     <div className="qty-row"><span>Quantity</span>
       <div className="qty"><button onClick={()=>setQty(Math.max(1,qty-1))}>−</button><b>{qty}</b><button onClick={()=>setQty(Math.min(p.stock,qty+1))}>+</button></div></div>
-    <div className="cta"><button className="btn" onClick={()=>ctx.addCart(p,qty)}>🛍 Add to Cart</button>
+    <div className="cta"><button className="btn" onClick={()=>ctx.addCart(p,qty)}>Add to Cart</button>
       <button className="btn gold" onClick={()=>{ctx.addCart(p,qty);ctx.go('#/checkout')}}>Buy Now</button>
-      <button className="btn ghost" onClick={()=>ctx.toggleWish(p.id)}>{ctx.wish.includes(p.id)?'♥ Wishlisted':'♡ Wishlist'}</button></div>
-    <div className="perks small">{['🚚 Free delivery above ₹9,999','💵 COD available','↩️ 7-day easy exchange*'].map(x=><span key={x}>{x}</span>)}</div>
+      <button className="btn ghost" onClick={()=>ctx.toggleWish(p.id)}>{ctx.wish.includes(p.id)?'Wishlisted':'Add to Wishlist'}</button></div>
+    <div className="perks small">{['Free delivery above ₹9,999','COD available','7-day easy exchange*'].map(x=><span key={x}>{x}</span>)}</div>
    </div></div>
   {related.length>0&&<><h2 className="rel">You May Also Like</h2><div className="grid4">{related.map(x=><Card key={x.id} p={x} {...ctx}/>)}</div></>}
  </main>
@@ -223,14 +253,14 @@ function Summary({subtotal}){
 }
 
 function Cart(ctx){
- if(!ctx.cartItems.length)return <main className="page"><h2>Your Cart</h2><div className="empty">🛍<br/>Your cart is empty.<br/><a className="btn" href="#/shop">Shop Sarees</a></div></main>;
+ if(!ctx.cartItems.length)return <main className="page"><h2>Your Cart</h2><div className="empty"><span className="empty-ic">{Ic.bag}</span><br/>Your cart is empty.<br/><a className="btn" href="#/shop">Shop Sarees</a></div></main>;
  const setQty=(id,q)=>ctx.setCart(c=>q<1?c.filter(x=>x.id!==id):c.map(x=>x.id===id?{...x,qty:q}:x));
  return <main className="page"><h2>Your Cart ({ctx.cartItems.length})</h2><div className="cart-grid">
   <div>{ctx.cartItems.map(x=><div className="cart-item" key={x.id}>
     <img src={x.img} alt={x.name} onClick={()=>ctx.go('#/product/'+x.id)}/>
     <div className="ci-body"><small>{x.cat}</small><h3>{x.name}</h3><p className="price">{fmt(x.price)} <s>{fmt(x.old)}</s></p>
       <div className="qty"><button onClick={()=>setQty(x.id,x.qty-1)}>−</button><b>{x.qty}</b><button onClick={()=>setQty(x.id,Math.min(x.stock,x.qty+1))}>+</button></div></div>
-    <div className="ci-right"><b>{fmt(x.price*x.qty)}</b><button className="remove" onClick={()=>setQty(x.id,0)}>Remove</button></div>
+    <div className="ci-right"><b>{fmt(x.price*x.qty)}</b><button className="remove" onClick={()=>setQty(x.id,0)}>{Ic.trash} Remove</button></div>
   </div>)}
   <a href="#/shop" className="continue">← Continue shopping</a></div>
   <div><Summary subtotal={ctx.subtotal}/><button className="btn full" onClick={()=>ctx.go('#/checkout')}>Proceed to Checkout →</button>
@@ -259,7 +289,7 @@ function Checkout(ctx){
     {inp('address','Full Address',{placeholder:'House / street / area'})}
     <div className="two">{inp('city','City')}{inp('pin','PIN Code',{placeholder:'365550',inputMode:'numeric',maxLength:6})}</div>
     <h3>Payment Method</h3>
-    {[['COD','💵 Cash on Delivery','Pay when your saree arrives'],['UPI','📱 UPI Payment','GPay / PhonePe / Paytm (demo)']].map(x=>
+    {[['COD','Cash on Delivery','Pay when your saree arrives'],['UPI','UPI Payment','GPay / PhonePe / Paytm (demo)']].map(x=>
       <label className={'pay'+(f.pay===x[0]?' on':'')} key={x[0]}>
         <input type="radio" name="pay" checked={f.pay===x[0]} onChange={()=>setF({...f,pay:x[0]})}/>
         <span><b>{x[1]}</b><small>{x[2]}</small></span></label>)}
@@ -276,7 +306,7 @@ function Checkout(ctx){
 function Confirm(ctx){
  const o=ctx.lastOrder||ctx.orders[0];
  return <main className="page"><div className="confirm">
-  <div className="check">✓</div><h2>Order Placed Successfully!</h2>
+  <div className="check">{Ic.check}</div><h2>Order Placed Successfully!</h2>
   <p>Thank you for shopping at <b>Jalaram Selection</b>.{o&&<> Your order <b>#{o.id}</b> is confirmed.</>}</p>
   {o&&<div className="summary"><p><span>Order ID</span><b>#{o.id}</b></p><p><span>Items</span><b>{o.items}</b></p>
    <p><span>Payment</span><b>{o.pay==='COD'?'Cash on Delivery':'UPI'}</b></p>
@@ -290,7 +320,7 @@ function Wishlist(ctx){
  const list=ctx.products.filter(p=>ctx.wish.includes(p.id));
  return <main className="page"><h2>My Wishlist ({list.length})</h2>
   {list.length?<div className="grid4">{list.map(p=><Card key={p.id} p={p} {...ctx}/>)}</div>
-  :<div className="empty">♡<br/>No sarees saved yet.<br/><a className="btn" href="#/shop">Explore Sarees</a></div>}</main>
+  :<div className="empty"><span className="empty-ic">{Ic.heart}</span><br/>No sarees saved yet.<br/><a className="btn" href="#/shop">Explore Sarees</a></div>}</main>
 }
 
 function Admin(ctx){
@@ -320,7 +350,7 @@ function Admin(ctx){
     <tbody>{ctx.products.map(p=><tr key={p.id}><td><div className="t-prod"><img src={p.img} alt=""/><span>{p.name}</span></div></td>
       <td>{p.cat}</td><td><input type="number" value={p.price} onChange={e=>upd(p.id,'price',e.target.value)}/></td>
       <td><input type="number" value={p.stock} onChange={e=>upd(p.id,'stock',e.target.value)}/></td>
-      <td><button className="remove" onClick={()=>{ctx.setProducts(ps=>ps.filter(x=>x.id!==p.id));ctx.say('Product removed')}}>Delete</button></td></tr>)}</tbody></table></div>
+      <td><button className="remove" onClick={()=>{ctx.setProducts(ps=>ps.filter(x=>x.id!==p.id));ctx.say('Product removed')}}>{Ic.trash} Delete</button></td></tr>)}</tbody></table></div>
     <p className="note">Price/stock edits save instantly and reflect in the shop (demo, stored in browser).</p></>}
   {tab==='orders'&&<OrderTable ctx={ctx}/>}
  </main>
