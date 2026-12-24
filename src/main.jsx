@@ -4,6 +4,7 @@ import './style.css';
 import './shop.css';
 import './premium.css';
 import './admin.css';
+import './responsive.css';
 
 const IMG=['images/hero.jpg','images/saree2.jpg','images/saree3.jpg','images/saree4.jpg','images/saree5.jpg','images/saree6.jpg','images/saree7.jpg','images/saree8.jpg'];
 const seed=[
@@ -69,9 +70,9 @@ const collections=[
  {name:'Designer Drapes',desc:'Modern drapes, traditional soul',img:IMG[5]},
 ];
 const reviews=[
- {text:'Wedding mate Banarasi saree lidhi — quality ane zari work banne ekdam premium.',name:'Priya Patel',place:'Rajula'},
- {text:'Mummy mate silk saree leva gaya hata, badha options shanti thi batavya. Price pan reasonable.',name:'Kajal Shah',place:'Amreli'},
- {text:'Festival collection bahu j saras chhe. Darek var navu design male chhe.',name:'Meera Desai',place:'Rajula'},
+ {text:'I bought a Banarasi saree for my wedding — the quality and zari work are truly premium.',name:'Priya Patel',place:'Rajula'},
+ {text:'We went to buy a silk saree for my mother. Every option was shown patiently, and the prices are reasonable.',name:'Kajal Shah',place:'Amreli'},
+ {text:'The festive collection is beautiful. There are new designs to discover on every visit.',name:'Meera Desai',place:'Rajula'},
 ];
 const fmt=n=>'₹'+Number(n).toLocaleString('en-IN');
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
@@ -163,7 +164,7 @@ function App(){
     <p className="copy">© {new Date().getFullYear()} Jalaram Selection, Rajula. Demo store • Prices illustrative.</p>
   </footer>
   <nav className="mobile-nav">
-    <a href="#/" >{Ic.home}<span>Home</span></a><a href="#/shop">{Ic.grid}<span>Shop</span></a><a href="#/wishlist">{Ic.heart}<span>Wishlist</span></a><a href="#/cart">{Ic.bag}<span>Cart{count?` (${count})`:''}</span></a>
+    <a href="#/" >{Ic.home}<span>Home</span></a><a href="#/shop">{Ic.grid}<span>Shop</span></a><a href="#/wishlist">{Ic.heart}<span>Wishlist</span></a><a href="#/cart">{Ic.bag}<span>Cart{count?` (${count})`:''}</span></a><a href="#/admin">{Ic.chart}<span>Admin</span></a>
   </nav>
   {toast&&<div className="toast">{toast}</div>}
  </div>
@@ -401,7 +402,7 @@ function SalesChart({orders}){
    {hover!==null&&days[hover]&&<div className="chart-tip" style={{left:`${(hover+.5)/days.length*100}%`}}>
      <b>{days[hover].label}</b><span>{fmt(days[hover].revenue)} • {days[hover].count} order{days[hover].count===1?'':'s'}</span></div>}
   </div>
-  <p className="panel-note">📈 Online orders thi roj ni sales clear dekhay — kayu collection vadhare vechay chhe e joi ne stock plan kari shakay.</p>
+  <p className="panel-note">See daily online sales clearly — spot your best-selling collections and plan stock with confidence.</p>
  </div>
 }
 
@@ -438,19 +439,25 @@ function Admin(ctx){
  return <main className="page admin">
   <p className="eyebrow center">Store Owner</p>
   <h2>Admin Panel <span className="demo-badge">DEMO</span></h2>
-  <p className="admin-sub">Tamaru aakhu business ek j jagyae — sales, orders, stock ane customers.
-    Online store thi Rajula bahar na customers pan order kari shake chhe.</p>
-  <div className="admin-tabs">{tabs.map(t=><button key={t[0]} className={tab===t[0]?'active':''}
-    onClick={()=>setTab(t[0])}>{t[1]} {t[2]}{t[0]==='orders'&&pending.length>0&&<b className="tab-badge">{pending.length}</b>}</button>)}</div>
+  <p className="admin-sub">Your entire business in one place — sales, orders, stock and customers.
+    Manage everything easily from your phone, wherever you are.</p>
+  <div className="admin-shell">
+   <aside className="admin-side">
+    <div className="admin-brand"><span className="mark">J</span><div><b>Jalaram Selection</b><small>STORE ADMIN</small></div></div>
+    <nav className="admin-tabs">{tabs.map(t=><button key={t[0]} className={tab===t[0]?'active':''}
+    onClick={()=>setTab(t[0])}>{t[1]}<span>{t[2]}</span>{t[0]==='orders'&&pending.length>0&&<b className="tab-badge">{pending.length}</b>}</button>)}</nav>
+    <a className="admin-viewstore" href="#/">View Store →</a>
+   </aside>
+   <div className="admin-main">
 
   {tab==='dashboard'&&<>
    <div className="stat-grid kpis">
     {[[Ic.rupee,'Total Revenue',fmt(revenue),'online sales (demo)'],
-      [Ic.bag,'Total Orders',ctx.orders.length,pending.length+' pending chhe'],
-      [Ic.trending,'Avg Order Value',fmt(aov),'darek order ni sarerash'],
-      [Ic.clock,'Pending Orders Value',fmt(pendingValue),'delivery baki chhe'],
+      [Ic.bag,'Total Orders',ctx.orders.length,pending.length+' pending'],
+      [Ic.trending,'Avg Order Value',fmt(aov),'average per order'],
+      [Ic.clock,'Pending Orders Value',fmt(pendingValue),'awaiting delivery'],
       [Ic.users,'Customers',customers.length,repeat.length+' repeat customers'],
-      [Ic.alert,'Low Stock Items',low.length,'restock karvu padshe']].map(x=>
+      [Ic.alert,'Low Stock Items',low.length,'need restocking']].map(x=>
       <div className="stat-card kpi" key={x[1]}><span className="kpi-ic">{x[0]}</span>
         <b>{x[2]}</b><span>{x[1]}</span><small>{x[3]}</small></div>)}
    </div>
@@ -462,17 +469,17 @@ function Admin(ctx){
         {p&&<img src={p.img} alt=""/>}<div className="top-info"><b>{t.name}</b><small>{t.cat} • {t.qty} sold</small>
         <div className="mini-bar"><i style={{width:(t.revenue/top[0].revenue*100)+'%'}}/></div></div>
         <b className="top-rev">{fmt(t.revenue)}</b></div>})}
-     <p className="panel-note">Je saree vadhare vechay, eno stock vadhare rakho — sales kyaarey atke nahi.</p></div>
+     <p className="panel-note">Keep more stock of your best-selling sarees so sales never stop.</p></div>
     <div className="panel"><div className="panel-head"><h3>{Ic.alert} Low Stock Alerts</h3></div>
      {low.length?low.map(p=><div className="top-row" key={p.id}><img src={p.img} alt=""/>
        <div className="top-info"><b>{p.name}</b><small className={p.stock<=3?'danger':''}>
-         Fakt {p.stock} pieces baki chhe</small></div>
+         Only {p.stock} pieces left</small></div>
        <button className="btn small gold" onClick={()=>restock(p.id)}>+10 Restock</button></div>)
-      :<p className="panel-note">Badho stock barabar chhe ✓</p>}
-     <p className="panel-note">Stock puru thay ena pehla alert male, etle customer ne “na” kehvu na pade.</p></div>
+      :<p className="panel-note">All stock levels look healthy ✓</p>}
+     <p className="panel-note">Get alerted before stock runs out, so you never have to turn a customer away.</p></div>
    </div>
    <div className="panel"><div className="panel-head"><h3>{Ic.bag} Recent Orders</h3>
-     <button className="link-btn" onClick={()=>setTab('orders')}>Badha orders juo →</button></div>
+     <button className="link-btn" onClick={()=>setTab('orders')}>View all orders →</button></div>
     <OrderTable ctx={ctx} limit={6} onSelect={setSelOrder}/></div>
   </>}
 
@@ -482,6 +489,8 @@ function Admin(ctx){
   {tab==='insights'&&<InsightsTab cats={cats} paySplit={paySplit} repeat={repeat} customers={customers}
     pending={pending} pendingValue={pendingValue} aov={aov} top={top} revenue={revenue}/>}
 
+   </div>
+  </div>
   {selOrder&&<OrderDetail order={ctx.orders.find(o=>o.id===selOrder.id)||selOrder}
     onClose={()=>setSelOrder(null)} setStatus={setStatus}/>}
  </main>
@@ -489,15 +498,15 @@ function Admin(ctx){
 
 function OrderTable({ctx,limit,onSelect,list}){
  const rows=list||(limit?ctx.orders.slice(0,limit):ctx.orders);
- if(!rows.length)return <div className="empty">Aa filter ma koi order nathi.</div>;
+ if(!rows.length)return <div className="empty">No orders match this filter.</div>;
  return <div className="table-wrap flat"><table className="admin-table">
   <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th><th></th></tr></thead>
   <tbody>{rows.map(o=><tr key={o.id} className="clickable" onClick={()=>onSelect&&onSelect(o)}>
-   <td><b>#{o.id}</b><br/><small>{o.date}</small></td>
-   <td>{o.name}<br/><small>{o.city}</small></td>
-   <td className="t-items">{o.items}</td><td>{o.pay}</td><td><b>{fmt(o.total)}</b></td>
-   <td><span className={'status-pill s-'+o.status}>{o.status}</span></td>
-   <td><span className="view-link">{Ic.eye} View</span></td></tr>)}</tbody></table></div>
+   <td data-label="Order"><b>#{o.id}</b><br/><small>{o.date}</small></td>
+   <td data-label="Customer">{o.name}<br/><small>{o.city}</small></td>
+   <td data-label="Items" className="t-items">{o.items}</td><td data-label="Payment">{o.pay}</td><td data-label="Total"><b>{fmt(o.total)}</b></td>
+   <td data-label="Status"><span className={'status-pill s-'+o.status}>{o.status}</span></td>
+   <td className="t-action"><span className="view-link">{Ic.eye} View</span></td></tr>)}</tbody></table></div>
 }
 
 function OrdersTab({ctx,onSelect}){
@@ -511,7 +520,7 @@ function OrdersTab({ctx,onSelect}){
    <div className="seg">{['All','Processing','Shipped','Delivered','Cancelled'].map(s=>
      <button key={s} className={st===s?'active':''} onClick={()=>setSt(s)}>{s}</button>)}</div></div>
   <OrderTable ctx={ctx} list={list} onSelect={onSelect}/>
-  <p className="panel-note">Koi pan order par click karo — customer ni details, address ane status badhu dekhase.</p></div>
+  <p className="panel-note">Tap any order to see customer details, delivery address and status.</p></div>
 }
 
 function OrderDetail({order:o,onClose,setStatus}){
@@ -526,13 +535,13 @@ function OrderDetail({order:o,onClose,setStatus}){
    ?<div className="flow">{STATUS_FLOW.map((s,i)=><div key={s} className={'flow-step'+(i<=step?' done':'')}>
       <span className="flow-dot">{i<step?'✓':i+1}</span><small>{s}</small>
       {i<2&&<i className={'flow-line'+(i<step?' done':'')}/>}</div>)}</div>
-   :<p className="err">Aa order cancel thayelo chhe.</p>}
+   :<p className="err">This order has been cancelled.</p>}
   <div className="modal-cols">
    <div><h4>{Ic.users} Customer</h4><p><b>{o.name}</b><br/>{o.phone||''}<br/>
      {o.address?o.address+', ':''}{o.city}{o.pin?' — '+o.pin:''}</p></div>
    <div><h4>{Ic.bag} Items</h4>{orderItems(o).map((it,i)=>
      <p className="modal-item" key={i}><span>{it.name} ×{it.qty}</span><b>{fmt(it.price*it.qty)}</b></p>)}
-     <p className="modal-item total"><span>Total {o.pay==='COD'?'(delivery par levana)':''}</span><b>{fmt(o.total)}</b></p></div>
+     <p className="modal-item total"><span>Total {o.pay==='COD'?'(collect on delivery)':''}</span><b>{fmt(o.total)}</b></p></div>
   </div>
   <div className="modal-btns">
    {next&&<button className="btn" onClick={()=>setStatus(o.id,next)}>
@@ -548,25 +557,25 @@ function ProductsTab({ctx}){
  const [form,setForm]=useState({name:'',cat:'Festive Edit',price:'',old:'',stock:'10',color:'Red',fabric:'Soft Silk'});
  const upd=(id,k,v)=>ctx.setProducts(ps=>ps.map(p=>p.id===id?{...p,[k]:k==='name'?v:+v}:p));
  const bump=(id,d)=>ctx.setProducts(ps=>ps.map(p=>p.id===id?{...p,stock:Math.max(0,p.stock+d)}:p));
- const add=e=>{e.preventDefault();if(!form.name||!form.price)return ctx.say('Name ane price nakho');
+ const add=e=>{e.preventDefault();if(!form.name||!form.price)return ctx.say('Please enter name and price');
    const id=Math.max(0,...ctx.products.map(p=>p.id))+1;
    ctx.setProducts(ps=>[{id,...form,price:+form.price,old:+form.old||Math.round(form.price*1.35),stock:+form.stock||0,
      img:IMG[id%IMG.length],tag:'New Arrival',desc:'Premium saree from Jalaram Selection, Rajula.'},...ps]);
-   setForm({...form,name:'',price:'',old:''});ctx.say('Product added — shop ma live chhe ✦');};
+   setForm({...form,name:'',price:'',old:''});ctx.say('Product added — now live in the shop ✦');};
  let list=ctx.products.filter(p=>(cat==='All'||p.cat===cat)&&
    (p.name+' '+p.cat+' '+p.color+' '+p.fabric).toLowerCase().includes(q.toLowerCase()));
  if(sort==='stock')list=[...list].sort((a,b)=>a.stock-b.stock);
  if(sort==='price')list=[...list].sort((a,b)=>b.price-a.price);
  return <>
-  <form className="form-card add-form" onSubmit={add}><h3>+ Navi Saree Add Karo</h3>
-   <div className="two"><label className="field">Saree Name<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Dakhla: Royal Banarasi Saree"/></label>
+  <form className="form-card add-form" onSubmit={add}><h3>+ Add a New Saree</h3>
+   <div className="two"><label className="field">Saree Name<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="e.g. Royal Banarasi Saree"/></label>
    <label className="field">Collection<select value={form.cat} onChange={e=>setForm({...form,cat:e.target.value})}>{collections.map(c=><option key={c.name}>{c.name}</option>)}</select></label></div>
    <div className="form-4">
     <label className="field">Price ₹<input type="number" value={form.price} onChange={e=>setForm({...form,price:e.target.value})}/></label>
     <label className="field">MRP ₹<input type="number" value={form.old} onChange={e=>setForm({...form,old:e.target.value})}/></label>
     <label className="field">Stock<input type="number" value={form.stock} onChange={e=>setForm({...form,stock:e.target.value})}/></label>
     <label className="field">Colour<input value={form.color} onChange={e=>setForm({...form,color:e.target.value})}/></label></div>
-   <button className="btn small">+ Add Product (taraj shop ma live)</button></form>
+   <button className="btn small">+ Add Product (live in shop instantly)</button></form>
   <div className="panel"><div className="panel-head"><h3>{Ic.grid} Products ({list.length})</h3></div>
    <div className="admin-tools">
     <input className="search" placeholder="Search saree, colour, fabric…" value={q} onChange={e=>setQ(e.target.value)}/>
@@ -578,18 +587,18 @@ function ProductsTab({ctx}){
    <div className="table-wrap flat"><table className="admin-table">
     <thead><tr><th>Saree</th><th>Collection</th><th>Price ₹</th><th>MRP ₹</th><th>Stock</th><th>Status</th><th></th></tr></thead>
     <tbody>{list.map(p=><tr key={p.id}>
-     <td><div className="t-prod"><img src={p.img} alt=""/><span>{p.name}<br/><small>{p.color} • {p.fabric}</small></span></div></td>
-     <td>{p.cat}</td>
-     <td><input type="number" value={p.price} onChange={e=>upd(p.id,'price',e.target.value)}/></td>
-     <td><input type="number" value={p.old} onChange={e=>upd(p.id,'old',e.target.value)}/></td>
-     <td><div className="stock-ctl"><button onClick={()=>bump(p.id,-1)}>−</button><b>{p.stock}</b>
+     <td data-label="Saree"><div className="t-prod"><img src={p.img} alt=""/><span>{p.name}<br/><small>{p.color} • {p.fabric}</small></span></div></td>
+     <td data-label="Collection">{p.cat}</td>
+     <td data-label="Price ₹"><input type="number" value={p.price} onChange={e=>upd(p.id,'price',e.target.value)}/></td>
+     <td data-label="MRP ₹"><input type="number" value={p.old} onChange={e=>upd(p.id,'old',e.target.value)}/></td>
+     <td data-label="Stock"><div className="stock-ctl"><button onClick={()=>bump(p.id,-1)}>−</button><b>{p.stock}</b>
        <button onClick={()=>bump(p.id,1)}>+</button></div></td>
-     <td>{p.stock===0?<span className="status-pill s-Cancelled">Out of Stock</span>
+     <td data-label="Status">{p.stock===0?<span className="status-pill s-Cancelled">Out of Stock</span>
        :p.stock<=5?<span className="status-pill s-Processing">Low Stock</span>
        :<span className="status-pill s-Delivered">In Stock</span>}</td>
-     <td><button className="remove" onClick={()=>{ctx.setProducts(ps=>ps.filter(x=>x.id!==p.id));ctx.say('Product removed')}}>{Ic.trash} Delete</button></td>
+     <td className="t-action"><button className="remove" onClick={()=>{ctx.setProducts(ps=>ps.filter(x=>x.id!==p.id));ctx.say('Product removed')}}>{Ic.trash} Delete</button></td>
     </tr>)}</tbody></table></div>
-   <p className="panel-note">Price ke stock badlo etle shop ma taraj update thai jay chhe — koi ne phone karvo padto nathi.</p></div>
+   <p className="panel-note">Change a price or stock level and the shop updates instantly — no phone calls needed.</p></div>
  </>
 }
 
@@ -597,16 +606,16 @@ function CustomersTab({customers}){
  const [q,setQ]=useState('');
  const list=customers.filter(c=>(c.name+' '+c.city).toLowerCase().includes(q.toLowerCase()));
  return <div className="panel"><div className="panel-head"><h3>{Ic.users} Customers ({list.length})</h3></div>
-  <div className="admin-tools"><input className="search" placeholder="Search customer ke city…"
+  <div className="admin-tools"><input className="search" placeholder="Search customer or city…"
     value={q} onChange={e=>setQ(e.target.value)}/></div>
   <div className="table-wrap flat"><table className="admin-table">
    <thead><tr><th>Customer</th><th>City</th><th>Orders</th><th>Total Spent</th><th>Last Order</th><th></th></tr></thead>
    <tbody>{list.map(c=><tr key={c.name+c.phone}>
-    <td><div className="t-prod"><span className="avatar">{c.name[0]}</span>
+    <td data-label="Customer"><div className="t-prod"><span className="avatar">{c.name[0]}</span>
       <span>{c.name}<br/><small>{c.phone}</small></span></div></td>
-    <td>{c.city}</td><td><b>{c.orders}</b></td><td><b>{fmt(c.spent)}</b></td><td>{c.last}</td>
-    <td>{c.orders>1&&<span className="status-pill s-Shipped">★ Repeat Customer</span>}</td></tr>)}</tbody></table></div>
-  <p className="panel-note">Repeat customers etle vishwas — emne navi collection ni khabar aapo to fari order karse.</p></div>
+    <td data-label="City">{c.city}</td><td data-label="Orders"><b>{c.orders}</b></td><td data-label="Total Spent"><b>{fmt(c.spent)}</b></td><td data-label="Last Order">{c.last}</td>
+    <td className="t-action">{c.orders>1&&<span className="status-pill s-Shipped">★ Repeat Customer</span>}</td></tr>)}</tbody></table></div>
+  <p className="panel-note">Repeat customers mean trust — tell them about new collections and they will order again.</p></div>
 }
 
 function InsightsTab({cats,paySplit,repeat,customers,pending,pendingValue,aov,top,revenue}){
@@ -619,33 +628,33 @@ function InsightsTab({cats,paySplit,repeat,customers,pending,pendingValue,aov,to
     {cats.map(c=><div className="insight-row" key={c.name}>
       <span>{c.name}</span><div className="mini-bar big"><i style={{width:(c.revenue/maxCat*100)+'%'}}/></div>
       <b>{fmt(c.revenue)}</b></div>)}
-    <p className="panel-note"><b>{cats[0]?.name}</b> sauthi vadhare vechay chhe — aa collection ma vadhare designs rakho to sales vadhse.</p></div>
+    <p className="panel-note"><b>{cats[0]?.name}</b> is your best-selling collection — add more designs here to grow sales further.</p></div>
    <div className="panel"><div className="panel-head"><h3>{Ic.cash} Payment — COD vs UPI</h3></div>
     {paySplit.map(p=><div className="insight-row" key={p.pay}>
       <span>{p.pay==='COD'?'Cash on Delivery':'UPI'}</span>
       <div className="mini-bar big"><i style={{width:(p.count/payTotal*100)+'%'}}/></div>
       <b>{p.count} orders</b></div>)}
-    <p className="panel-note">Banne option chhe etle darek customer ne saral pade — order atke nahi.</p></div>
+    <p className="panel-note">Both options are available, so every customer can pay the easy way — no lost orders.</p></div>
   </div>
   <div className="stat-grid kpis three">
-   {[[Ic.users,'Repeat Customers',repeat.length+' / '+customers.length,repeatPct+'% customers fari aave chhe'],
-     [Ic.clock,'Pending Orders',pending.length,fmt(pendingValue)+' ni delivery baki'],
-     [Ic.trending,'Avg Order Value',fmt(aov),'combo offer thi vadhi shake']].map(x=>
+   {[[Ic.users,'Repeat Customers',repeat.length+' / '+customers.length,repeatPct+'% of customers return'],
+     [Ic.clock,'Pending Orders',pending.length,fmt(pendingValue)+' awaiting delivery'],
+     [Ic.trending,'Avg Order Value',fmt(aov),'grow it with combo offers']].map(x=>
     <div className="stat-card kpi" key={x[1]}><span className="kpi-ic">{x[0]}</span>
       <b>{x[2]}</b><span>{x[1]}</span><small>{x[3]}</small></div>)}
   </div>
-  <div className="panel growth"><div className="panel-head"><h3>{Ic.trending} Aa Website Business Ne Kevi Rite Grow Karshe?</h3></div>
+  <div className="panel growth"><div className="panel-head"><h3>{Ic.trending} How This Website Helps Your Business Grow</h3></div>
    <div className="growth-grid">
-    {[[Ic.pin,'Rajula Bahar Na Customers','Amreli, Savarkundla, Bhavnagar — badhe thi online order aavi shake, dukaan par aavvu jaruri nahi.'],
-      [Ic.clock,'24×7 Dukaan Khulli','Raat re pan customer saree joi ne order kari shake chhe. Dukaan bandh hoy to pan sales chalu.'],
-      [Ic.chart,'Data Thi Nirnay','Kayu collection, kayi saree vadhare vechay — badhu clear dekhay, etle stock ma paisa fasay nahi.'],
-      [Ic.users,'Repeat Customers','Customer list saved rahe — navi collection aave tyare badha ne khabar aapi shakay.'],
-      [Ic.alert,'Stock Alert','Stock puru thay ena pehla khabar male — customer ne khali haath javu na pade.'],
-      [Ic.shield,'Vishwas Ane Brand','Premium website joi ne customer ne vishwas aave, moti kimmat ni saree pan online vechay.']].map(x=>
+    {[[Ic.pin,'Customers Beyond Rajula','Orders can come online from Amreli, Savarkundla, Bhavnagar and beyond — customers no longer need to visit the store.'],
+      [Ic.clock,'Open 24×7','Customers can browse and order even at night. Sales continue after the store closes.'],
+      [Ic.chart,'Decisions Backed by Data','See exactly which collections and sarees sell best, so money is never stuck in slow stock.'],
+      [Ic.users,'Repeat Customers','Your customer list stays saved — announce every new collection to buyers who already trust you.'],
+      [Ic.alert,'Stock Alerts','Know before stock runs out, so no customer ever leaves empty-handed.'],
+      [Ic.shield,'Trust & Brand','A premium website builds instant trust, so even high-value sarees sell online with confidence.']].map(x=>
      <div className="growth-card" key={x[1]}><span className="perk-ic">{x[0]}</span><h4>{x[1]}</h4><p>{x[2]}</p></div>)}
    </div>
-   <p className="panel-note">Demo data chhe — real store ma aa badha numbers tamara sachaa orders thi live update thashe.
-     {top[0]&&<> Hamna top saree <b>{top[0].name}</b> chhe, kul revenue <b>{fmt(revenue)}</b>.</>}</p></div>
+   <p className="panel-note">This is demo data — in the real store, every number updates live from your actual orders.
+     {top[0]&&<> Current top saree: <b>{top[0].name}</b>, total revenue <b>{fmt(revenue)}</b>.</>}</p></div>
  </>
 }
 createRoot(document.getElementById('root')).render(<App/>);
