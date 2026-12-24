@@ -139,6 +139,7 @@ function App(){
  else if(parts[0]==='admin')page=<Admin {...ctx}/>;
  else page=<Home {...ctx}/>;
  const count=cart.reduce((s,x)=>s+x.qty,0);
+ if(parts[0]==='admin')return <><Admin {...ctx}/>{toast&&<div className="toast">{toast}</div>}</>;
  return <div>
   <div className="topbar">✦ Free delivery on orders above ₹9,999 &nbsp;•&nbsp; COD & UPI available ✦</div>
   <header>
@@ -436,19 +437,15 @@ function Admin(ctx){
  const restock=id=>{ctx.setProducts(ps=>ps.map(p=>p.id===id?{...p,stock:p.stock+10}:p));ctx.say('Stock +10 added ✦');};
  const tabs=[['dashboard',Ic.chart,'Dashboard'],['orders',Ic.bag,'Orders'],['products',Ic.grid,'Products'],
    ['customers',Ic.users,'Customers'],['insights',Ic.sparkle,'Insights']];
- return <main className="page admin">
-  <p className="eyebrow center">Store Owner</p>
-  <h2>Admin Panel <span className="demo-badge">DEMO</span></h2>
-  <p className="admin-sub">Your entire business in one place — sales, orders, stock and customers.
-    Manage everything easily from your phone, wherever you are.</p>
-  <div className="admin-shell">
+ return <div className="admin">
    <aside className="admin-side">
-    <div className="admin-brand"><span className="mark">J</span><div><b>Jalaram Selection</b><small>STORE ADMIN</small></div></div>
+    <div className="admin-brand"><span className="mark">J</span><div><b>Jalaram Selection</b><small>ADMIN PANEL DEMO</small></div></div>
     <nav className="admin-tabs">{tabs.map(t=><button key={t[0]} className={tab===t[0]?'active':''}
     onClick={()=>setTab(t[0])}>{t[1]}<span>{t[2]}</span>{t[0]==='orders'&&pending.length>0&&<b className="tab-badge">{pending.length}</b>}</button>)}</nav>
-    <a className="admin-viewstore" href="#/">View Store →</a>
+    <a className="admin-viewstore" href="#/">← View Website</a>
    </aside>
-   <div className="admin-main">
+   <main className="admin-main">
+    <h1 className="admin-title">{tabs.find(t=>t[0]===tab)[2]} <span className="demo-badge">DEMO</span></h1>
 
   {tab==='dashboard'&&<>
    <div className="stat-grid kpis">
@@ -465,13 +462,13 @@ function Admin(ctx){
    <div className="admin-cols">
     <div className="panel"><div className="panel-head"><h3>{Ic.star} Top Selling Sarees</h3></div>
      {top.map((t,i)=>{const p=ctx.products.find(x=>x.name===t.name);
-       return <div className="top-row" key={t.name}><span className="rank">{i+1}</span>
+       return <div className="top-row row-card" key={t.name}><span className="rank">{i+1}</span>
         {p&&<img src={p.img} alt=""/>}<div className="top-info"><b>{t.name}</b><small>{t.cat} • {t.qty} sold</small>
         <div className="mini-bar"><i style={{width:(t.revenue/top[0].revenue*100)+'%'}}/></div></div>
         <b className="top-rev">{fmt(t.revenue)}</b></div>})}
      <p className="panel-note">Keep more stock of your best-selling sarees so sales never stop.</p></div>
     <div className="panel"><div className="panel-head"><h3>{Ic.alert} Low Stock Alerts</h3></div>
-     {low.length?low.map(p=><div className="top-row" key={p.id}><img src={p.img} alt=""/>
+     {low.length?low.map(p=><div className="top-row row-card" key={p.id}><img src={p.img} alt=""/>
        <div className="top-info"><b>{p.name}</b><small className={p.stock<=3?'danger':''}>
          Only {p.stock} pieces left</small></div>
        <button className="btn small gold" onClick={()=>restock(p.id)}>+10 Restock</button></div>)
@@ -489,24 +486,24 @@ function Admin(ctx){
   {tab==='insights'&&<InsightsTab cats={cats} paySplit={paySplit} repeat={repeat} customers={customers}
     pending={pending} pendingValue={pendingValue} aov={aov} top={top} revenue={revenue}/>}
 
-   </div>
-  </div>
+   </main>
   {selOrder&&<OrderDetail order={ctx.orders.find(o=>o.id===selOrder.id)||selOrder}
     onClose={()=>setSelOrder(null)} setStatus={setStatus}/>}
- </main>
+ </div>
 }
 
 function OrderTable({ctx,limit,onSelect,list}){
  const rows=list||(limit?ctx.orders.slice(0,limit):ctx.orders);
  if(!rows.length)return <div className="empty">No orders match this filter.</div>;
- return <div className="table-wrap flat"><table className="admin-table">
-  <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th><th></th></tr></thead>
-  <tbody>{rows.map(o=><tr key={o.id} className="clickable" onClick={()=>onSelect&&onSelect(o)}>
-   <td data-label="Order"><span className="t-val"><b>#{o.id}</b><small>{o.date}</small></span></td>
-   <td data-label="Customer"><span className="t-val"><b>{o.name}</b><small>{o.city}</small></span></td>
-   <td data-label="Items" className="t-items"><span className="t-val">{o.items}</span></td><td data-label="Payment"><span className="t-val">{o.pay}</span></td><td data-label="Total"><b>{fmt(o.total)}</b></td>
-   <td data-label="Status"><span className={'status-pill s-'+o.status}>{o.status}</span></td>
-   <td className="t-action"><span className="view-link">{Ic.eye} View</span></td></tr>)}</tbody></table></div>
+ return <div>{rows.map(o=><div className="row" key={o.id} onClick={()=>onSelect&&onSelect(o)}>
+   <div className="lv"><span>Order</span><b>#{o.id} • {o.date}</b></div>
+   <div className="lv"><span>Customer</span><b>{o.name} • {o.city}</b></div>
+   <div className="lv"><span>Items</span><b>{o.items}</b></div>
+   <div className="lv"><span>Payment</span><b>{o.pay}</b></div>
+   <div className="lv"><span>Total</span><b>{fmt(o.total)}</b></div>
+   <div className="lv"><span>Status</span><em className={'status-pill s-'+o.status}>{o.status}</em></div>
+   <div className="lv"><span>Action</span><span className="acts"><button>{Ic.eye} View</button></span></div>
+  </div>)}</div>
 }
 
 function OrdersTab({ctx,onSelect}){
@@ -584,20 +581,15 @@ function ProductsTab({ctx}){
     <select className="admin-select" value={sort} onChange={e=>setSort(e.target.value)}>
       <option value="name">Sort: Name</option><option value="stock">Sort: Low Stock First</option>
       <option value="price">Sort: Price High</option></select></div>
-   <div className="table-wrap flat"><table className="admin-table">
-    <thead><tr><th>Saree</th><th>Collection</th><th>Price ₹</th><th>MRP ₹</th><th>Stock</th><th>Status</th><th></th></tr></thead>
-    <tbody>{list.map(p=><tr key={p.id}>
-     <td data-label="Saree"><div className="t-prod"><img src={p.img} alt=""/><span>{p.name}<br/><small>{p.color} • {p.fabric}</small></span></div></td>
-     <td data-label="Collection">{p.cat}</td>
-     <td data-label="Price ₹"><input type="number" value={p.price} onChange={e=>upd(p.id,'price',e.target.value)}/></td>
-     <td data-label="MRP ₹"><input type="number" value={p.old} onChange={e=>upd(p.id,'old',e.target.value)}/></td>
-     <td data-label="Stock"><div className="stock-ctl"><button onClick={()=>bump(p.id,-1)}>−</button><b>{p.stock}</b>
-       <button onClick={()=>bump(p.id,1)}>+</button></div></td>
-     <td data-label="Status">{p.stock===0?<span className="status-pill s-Cancelled">Out of Stock</span>
-       :p.stock<=5?<span className="status-pill s-Processing">Low Stock</span>
-       :<span className="status-pill s-Delivered">In Stock</span>}</td>
-     <td className="t-action"><button className="remove" onClick={()=>{ctx.setProducts(ps=>ps.filter(x=>x.id!==p.id));ctx.say('Product removed')}}>{Ic.trash} Delete</button></td>
-    </tr>)}</tbody></table></div>
+   <div>{list.map(p=><div className="row" key={p.id}>
+     <div className="lv"><span>Saree</span><b className="lv-prod"><img src={p.img} alt=""/>{p.name}</b></div>
+     <div className="lv"><span>Collection</span><b>{p.cat} • {p.color} • {p.fabric}</b></div>
+     <div className="lv"><span>Price ₹</span><input className="mini" type="number" value={p.price} onChange={e=>upd(p.id,'price',e.target.value)}/></div>
+     <div className="lv"><span>MRP ₹</span><input className="mini" type="number" value={p.old} onChange={e=>upd(p.id,'old',e.target.value)}/></div>
+     <div className="lv"><span>Stock</span><span className="stock-ctl"><button onClick={()=>bump(p.id,-1)}>−</button><b>{p.stock}</b><button onClick={()=>bump(p.id,1)}>+</button></span></div>
+     <div className="lv"><span>Status</span>{p.stock===0?<em className="status-pill s-Cancelled">Out of Stock</em>:p.stock<=5?<em className="status-pill s-Processing">Low Stock</em>:<em className="status-pill s-Delivered">In Stock</em>}</div>
+     <div className="lv"><span>Action</span><span className="acts"><button onClick={()=>{ctx.setProducts(ps=>ps.filter(x=>x.id!==p.id));ctx.say('Product removed')}}>{Ic.trash} Delete</button></span></div>
+    </div>)}</div>
    <p className="panel-note">Change a price or stock level and the shop updates instantly — no phone calls needed.</p></div>
  </>
 }
@@ -608,13 +600,14 @@ function CustomersTab({customers}){
  return <div className="panel"><div className="panel-head"><h3>{Ic.users} Customers ({list.length})</h3></div>
   <div className="admin-tools"><input className="search" placeholder="Search customer or city…"
     value={q} onChange={e=>setQ(e.target.value)}/></div>
-  <div className="table-wrap flat"><table className="admin-table">
-   <thead><tr><th>Customer</th><th>City</th><th>Orders</th><th>Total Spent</th><th>Last Order</th><th></th></tr></thead>
-   <tbody>{list.map(c=><tr key={c.name+c.phone}>
-    <td data-label="Customer"><div className="t-prod"><span className="avatar">{c.name[0]}</span>
-      <span>{c.name}<br/><small>{c.phone}</small></span></div></td>
-    <td data-label="City">{c.city}</td><td data-label="Orders"><b>{c.orders}</b></td><td data-label="Total Spent"><b>{fmt(c.spent)}</b></td><td data-label="Last Order">{c.last}</td>
-    <td className="t-action">{c.orders>1&&<span className="status-pill s-Shipped">★ Repeat Customer</span>}</td></tr>)}</tbody></table></div>
+  <div>{list.map(c=><div className="row" key={c.name+c.phone}>
+    <div className="lv"><span>Customer</span><b className="lv-prod"><span className="avatar">{c.name[0]}</span>{c.name}</b></div>
+    <div className="lv"><span>Mobile</span><b>{c.phone}</b></div>
+    <div className="lv"><span>City</span><b>{c.city}</b></div>
+    <div className="lv"><span>Orders</span><b>{c.orders}{c.orders>1?' ★ Repeat':''}</b></div>
+    <div className="lv"><span>Total Spent</span><b>{fmt(c.spent)}</b></div>
+    <div className="lv"><span>Last Order</span><b>{c.last}</b></div>
+   </div>)}</div>
   <p className="panel-note">Repeat customers mean trust — tell them about new collections and they will order again.</p></div>
 }
 
@@ -625,12 +618,12 @@ function InsightsTab({cats,paySplit,repeat,customers,pending,pendingValue,aov,to
  return <>
   <div className="admin-cols">
    <div className="panel"><div className="panel-head"><h3>{Ic.sparkle} Best Selling Collection</h3></div>
-    {cats.map(c=><div className="insight-row" key={c.name}>
+    {cats.map(c=><div className="insight-row row-card" key={c.name}>
       <span>{c.name}</span><div className="mini-bar big"><i style={{width:(c.revenue/maxCat*100)+'%'}}/></div>
       <b>{fmt(c.revenue)}</b></div>)}
     <p className="panel-note"><b>{cats[0]?.name}</b> is your best-selling collection — add more designs here to grow sales further.</p></div>
    <div className="panel"><div className="panel-head"><h3>{Ic.cash} Payment — COD vs UPI</h3></div>
-    {paySplit.map(p=><div className="insight-row" key={p.pay}>
+    {paySplit.map(p=><div className="insight-row row-card" key={p.pay}>
       <span>{p.pay==='COD'?'Cash on Delivery':'UPI'}</span>
       <div className="mini-bar big"><i style={{width:(p.count/payTotal*100)+'%'}}/></div>
       <b>{p.count} orders</b></div>)}
