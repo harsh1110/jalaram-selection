@@ -1,108 +1,337 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect, useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
+import './shop.css';
 
-const collections=[
- {name:'Bridal Banarasi',desc:'Rich zari, wedding reds & heirloom weaves',img:'images/hero.jpg'},
- {name:'Pure Silk',desc:'Katan & soft silk with golden borders',img:'images/saree4.jpg'},
- {name:'Festive Edit',desc:'Bright colours for every celebration',img:'images/saree3.jpg'},
- {name:'Designer Drapes',desc:'Modern drapes, traditional soul',img:'images/saree6.jpg'},
+const IMG=['images/hero.jpg','images/saree2.jpg','images/saree3.jpg','images/saree4.jpg','images/saree5.jpg','images/saree6.jpg','images/saree7.jpg','images/saree8.jpg'];
+const seed=[
+ ['Vermilion Banarasi Silk Saree','Bridal Banarasi','Red','Banarasi Silk',12499,16999,0,'Bestseller',14],
+ ['Wedding Red Katan Silk Saree','Pure Silk','Red','Katan Silk',9999,13499,1,'New Arrival',9],
+ ['Scarlet Zari Border Saree','Festive Edit','Red','Soft Silk',6499,8999,2,'',22],
+ ['Pastel Dual-Tone Silk Saree','Designer Drapes','Pastel','Soft Silk',7899,10499,3,'Trending',11],
+ ['Royal Purple Brocade Saree','Pure Silk','Purple','Brocade Silk',8499,11999,4,'',7],
+ ['Rose Pink Kanjivaram Style Saree','Bridal Banarasi','Pink','Kanjivaram Silk',10999,14999,5,'Premium',6],
+ ['Lavender Floral Zari Saree','Designer Drapes','Lavender','Georgette Silk',5999,7999,6,'',18],
+ ['Crimson Paisley Silk Saree','Festive Edit','Red','Banarasi Silk',7499,9999,7,'New Arrival',13],
+ ['Maroon Heirloom Bridal Saree','Bridal Banarasi','Maroon','Banarasi Silk',14999,19999,1,'Premium',4],
+ ['Golden Border Festive Silk','Festive Edit','Gold','Katan Silk',6999,9499,3,'Trending',16],
+ ['Blush Pink Designer Drape','Designer Drapes','Pink','Soft Silk',5599,7499,5,'',20],
+ ['Deep Purple Wedding Silk','Pure Silk','Purple','Pure Silk',11499,15499,4,'Bestseller',5],
+ ['Ruby Red Reception Saree','Bridal Banarasi','Red','Brocade Silk',13499,17999,0,'New Arrival',8],
+ ['Mint Pastel Celebration Saree','Festive Edit','Pastel','Georgette Silk',4999,6999,6,'',25],
+ ['Ivory Gold Kanjivaram Saree','Pure Silk','Gold','Kanjivaram Silk',12999,16999,7,'Premium',3],
+ ['Wine Designer Zari Saree','Designer Drapes','Maroon','Banarasi Silk',8999,11999,2,'Trending',10],
+].map((p,i)=>({id:i+1,name:p[0],cat:p[1],color:p[2],fabric:p[3],price:p[4],old:p[5],img:IMG[p[6]],tag:p[7],stock:p[8],
+ desc:'Premium '+p[3].toLowerCase()+' saree with rich zari detailing, elegant fall and a matching blouse piece. Handpicked at Jalaram Selection, Rajula for weddings, festivals and special celebrations.'}));
+const seedOrders=[
+ {id:'JS1001',name:'Priya Patel',city:'Rajula',total:12499,status:'Delivered',items:'Vermilion Banarasi Silk Saree ×1',pay:'UPI',date:'22 Dec 2026'},
+ {id:'JS1002',name:'Kajal Shah',city:'Amreli',total:6499,status:'Shipped',items:'Scarlet Zari Border Saree ×1',pay:'COD',date:'23 Dec 2026'},
+ {id:'JS1003',name:'Meera Desai',city:'Rajula',total:15798,status:'Processing',items:'Pastel Dual-Tone Silk Saree ×2',pay:'UPI',date:'24 Dec 2026'},
 ];
-const products=[
- {name:'Vermilion Banarasi Silk Saree',cat:'Bridal Banarasi',price:'₹12,499',old:'₹16,999',img:'images/hero.jpg',tag:'Bestseller'},
- {name:'Wedding Red Katan Silk Saree',cat:'Pure Silk',price:'₹9,999',old:'₹13,499',img:'images/saree2.jpg',tag:'New Arrival'},
- {name:'Scarlet Zari Border Saree',cat:'Festive Edit',price:'₹6,499',old:'₹8,999',img:'images/saree3.jpg',tag:''},
- {name:'Pastel Dual-Tone Silk Saree',cat:'Designer Drapes',price:'₹7,899',old:'₹10,499',img:'images/saree4.jpg',tag:'Trending'},
- {name:'Royal Purple Brocade Saree',cat:'Pure Silk',price:'₹8,499',old:'₹11,999',img:'images/saree5.jpg',tag:''},
- {name:'Rose Pink Kanjivaram Style Saree',cat:'Bridal Banarasi',price:'₹10,999',old:'₹14,999',img:'images/saree6.jpg',tag:'Premium'},
- {name:'Lavender Floral Zari Saree',cat:'Designer Drapes',price:'₹5,999',old:'₹7,999',img:'images/saree7.jpg',tag:''},
- {name:'Crimson Paisley Silk Saree',cat:'Festive Edit',price:'₹7,499',old:'₹9,999',img:'images/saree8.jpg',tag:'New Arrival'},
+const collections=[
+ {name:'Bridal Banarasi',desc:'Rich zari, wedding reds & heirloom weaves',img:IMG[0]},
+ {name:'Pure Silk',desc:'Katan & soft silk with golden borders',img:IMG[3]},
+ {name:'Festive Edit',desc:'Bright colours for every celebration',img:IMG[2]},
+ {name:'Designer Drapes',desc:'Modern drapes, traditional soul',img:IMG[5]},
 ];
 const reviews=[
- {text:'Wedding mate Banarasi saree lidhi — quality ane zari work banne ekdam premium. Rajula ma aavi collection bija kyaay nathi mali.',name:'Priya Patel',place:'Rajula'},
- {text:'Mummy mate silk saree leva gaya hata, staff e badha options shanti thi batavya. Price pan bilkul reasonable.',name:'Kajal Shah',place:'Amreli'},
- {text:'Festival collection bahu j saras chhe. Darek var navu design male chhe, etle amaru family ahiya thi j le chhe.',name:'Meera Desai',place:'Rajula'},
+ {text:'Wedding mate Banarasi saree lidhi — quality ane zari work banne ekdam premium.',name:'Priya Patel',place:'Rajula'},
+ {text:'Mummy mate silk saree leva gaya hata, badha options shanti thi batavya. Price pan reasonable.',name:'Kajal Shah',place:'Amreli'},
+ {text:'Festival collection bahu j saras chhe. Darek var navu design male chhe.',name:'Meera Desai',place:'Rajula'},
 ];
-const wa='#'; // WhatsApp number to be added by store
+const fmt=n=>'₹'+Number(n).toLocaleString('en-IN');
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
 
 function App(){
+ const [route,setRoute]=useState(location.hash||'#/');
  const [menu,setMenu]=useState(false);
- const [filter,setFilter]=useState('All');
- const cats=['All',...new Set(products.map(p=>p.cat))];
- const shown=filter==='All'?products:products.filter(p=>p.cat===filter);
+ const [products,setProducts]=useState(()=>load('js-products',seed));
+ const [cart,setCart]=useState(()=>load('js-cart',[]));
+ const [wish,setWish]=useState(()=>load('js-wish',[]));
+ const [orders,setOrders]=useState(()=>load('js-orders',seedOrders));
+ const [toast,setToast]=useState('');
+ const [lastOrder,setLastOrder]=useState(null);
+ useEffect(()=>{const f=()=>{setRoute(location.hash||'#/');window.scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+ useEffect(()=>localStorage.setItem('js-products',JSON.stringify(products)),[products]);
+ useEffect(()=>localStorage.setItem('js-cart',JSON.stringify(cart)),[cart]);
+ useEffect(()=>localStorage.setItem('js-wish',JSON.stringify(wish)),[wish]);
+ useEffect(()=>localStorage.setItem('js-orders',JSON.stringify(orders)),[orders]);
+ const say=m=>{setToast(m);setTimeout(()=>setToast(''),2400)};
+ const go=h=>{location.hash=h;setMenu(false)};
+ const addCart=(p,q=1)=>{setCart(c=>{const e=c.find(x=>x.id===p.id);return e?c.map(x=>x.id===p.id?{...x,qty:x.qty+q}:x):[...c,{id:p.id,qty:q}]});say('Added to cart ✦')};
+ const toggleWish=id=>{setWish(w=>w.includes(id)?w.filter(x=>x!==id):[...w,id]);say(wish.includes(id)?'Removed from wishlist':'Saved to wishlist ♡')};
+ const cartItems=cart.map(c=>({...products.find(p=>p.id===c.id),qty:c.qty})).filter(x=>x.name);
+ const subtotal=cartItems.reduce((s,x)=>s+x.price*x.qty,0);
+ const ctx={products,setProducts,cart,setCart,wish,toggleWish,addCart,go,say,cartItems,subtotal,orders,setOrders,setLastOrder,lastOrder};
+ const parts=route.replace('#/','').split('/');
+ let page;
+ if(parts[0]==='shop')page=<Shop {...ctx} initCat={decodeURIComponent(parts[1]||'All')}/>;
+ else if(parts[0]==='product')page=<Product {...ctx} id={+parts[1]}/>;
+ else if(parts[0]==='cart')page=<Cart {...ctx}/>;
+ else if(parts[0]==='checkout')page=<Checkout {...ctx}/>;
+ else if(parts[0]==='confirm')page=<Confirm {...ctx}/>;
+ else if(parts[0]==='wishlist')page=<Wishlist {...ctx}/>;
+ else if(parts[0]==='admin')page=<Admin {...ctx}/>;
+ else page=<Home {...ctx}/>;
+ const count=cart.reduce((s,x)=>s+x.qty,0);
  return <div>
-  <div className="topbar">✦ Festive Collection Now Live &nbsp;•&nbsp; Premium Sarees in Rajula ✦</div>
+  <div className="topbar">✦ Free delivery on orders above ₹9,999 &nbsp;•&nbsp; COD & UPI available ✦</div>
   <header>
-    <a className="logo" href="#"><span className="mark">જ</span><span>Jalaram <em>Selection</em><small>PREMIUM SAREE STORE • RAJULA</small></span></a>
+    <a className="logo" href="#/"><span className="mark">જ</span><span>Jalaram <em>Selection</em><small>PREMIUM SAREE STORE • RAJULA</small></span></a>
     <nav className={menu?'open':''}>
-      {['Collections','Shop','About','Reviews','Visit Us'].map(x=><a key={x} href={'#'+x.toLowerCase().replace(' ','-')} onClick={()=>setMenu(false)}>{x}</a>)}
-      <a className="btn small" href={wa}>WhatsApp Order</a>
+      <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/Bridal%20Banarasi">Bridal</a><a href="#/wishlist">Wishlist</a><a href="#/admin">Admin Demo</a>
     </nav>
-    <button className="burger" onClick={()=>setMenu(!menu)} aria-label="Menu">☰</button>
-  </header>
-
-  <section className="hero">
-    <div className="hero-text">
-      <p className="eyebrow">✦ Rajula's Premium Saree Destination</p>
-      <h1>Drape Yourself in <em>Timeless Elegance</em></h1>
-      <p>Banarasi, pure silk, bridal & festive sarees — handpicked weaves with rich zari work, now at Jalaram Selection, Rajula.</p>
-      <div className="cta"><a className="btn" href="#shop">Shop Collection</a><a className="btn ghost" href="#visit-us">Visit Store</a></div>
-      <div className="stats"><div><b>500+</b><span>Designs</span></div><div><b>Premium</b><span>Silk & Zari</span></div><div><b>Rajula</b><span>Amreli</span></div></div>
+    <div className="head-icons">
+      <button onClick={()=>go('#/shop')} aria-label="Search">⌕</button>
+      <button onClick={()=>go('#/wishlist')} aria-label="Wishlist">♡{wish.length>0&&<b>{wish.length}</b>}</button>
+      <button onClick={()=>go('#/cart')} aria-label="Cart">🛍{count>0&&<b>{count}</b>}</button>
+      <button className="burger" onClick={()=>setMenu(!menu)} aria-label="Menu">☰</button>
     </div>
-    <div className="hero-img"><img src="images/hero.jpg" alt="Premium red Banarasi saree"/><div className="badge">Bridal Edit<br/><b>From ₹6,499*</b></div></div>
-  </section>
+  </header>
+  {page}
+  <footer>
+    <div className="foot-grid">
+      <div><h3>Jalaram <em>Selection</em></h3><p>Premium saree store in Rajula, Amreli. Banarasi, silk, bridal & festive sarees — now shop online.</p></div>
+      <div><h4>Collections</h4>{collections.map(c=><a href={'#/shop/'+encodeURIComponent(c.name)} key={c.name}>{c.name}</a>)}</div>
+      <div><h4>Shop</h4><a href="#/shop">All Sarees</a><a href="#/cart">My Cart</a><a href="#/wishlist">Wishlist</a><a href="#/admin">Admin Demo</a></div>
+      <div><h4>Store</h4><p>Rajula, Amreli — 36550<br/>Open All Days<br/>COD • UPI • Home Delivery</p></div>
+    </div>
+    <p className="copy">© {new Date().getFullYear()} Jalaram Selection, Rajula. Demo store • Prices illustrative.</p>
+  </footer>
+  <nav className="mobile-nav">
+    <a href="#/">⌂<span>Home</span></a><a href="#/shop">▦<span>Shop</span></a><a href="#/wishlist">♡<span>Wishlist</span></a><a href="#/cart">🛍<span>Cart{count?` (${count})`:''}</span></a>
+  </nav>
+  {toast&&<div className="toast">{toast}</div>}
+ </div>
+}
 
-  <section id="collections" className="section">
-    <p className="eyebrow center">Curated For You</p><h2>Shop by Collection</h2>
-    <div className="grid4">{collections.map(c=><a className="cat" href="#shop" key={c.name}><img src={c.img} alt={c.name}/><div><h3>{c.name}</h3><p>{c.desc}</p><span>Explore →</span></div></a>)}</div>
-  </section>
+function Card({p,addCart,wish,toggleWish,go}){
+ const off=Math.round((1-p.price/p.old)*100);
+ return <article className="card">
+  <div className="card-img" onClick={()=>go('#/product/'+p.id)}>
+    <img src={p.img} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}
+    <button className={'heart'+(wish.includes(p.id)?' on':'')} onClick={e=>{e.stopPropagation();toggleWish(p.id)}} aria-label="Wishlist">♥</button>
+    {p.stock<=5&&<span className="lowstock">Only {p.stock} left</span>}
+  </div>
+  <div className="card-body"><small>{p.cat} • {p.color}</small>
+    <h3 onClick={()=>go('#/product/'+p.id)}>{p.name}</h3>
+    <p className="price">{fmt(p.price)} <s>{fmt(p.old)}</s> <span className="off">{off}% off</span></p>
+    <div className="card-btns"><button className="btn small" onClick={()=>addCart(p)}>Add to Cart</button>
+    <button className="btn small ghost" onClick={()=>{addCart(p);go('#/cart')}}>Buy Now</button></div>
+  </div></article>
+}
 
-  <section id="shop" className="section alt">
-    <p className="eyebrow center">Handpicked Favourites</p><h2>Featured Sarees</h2>
-    <div className="filters">{cats.map(c=><button key={c} className={filter===c?'active':''} onClick={()=>setFilter(c)}>{c}</button>)}</div>
-    <div className="grid4">{shown.map(p=><article className="card" key={p.name}>
-      <div className="card-img"><img src={p.img} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}</div>
-      <div className="card-body"><small>{p.cat}</small><h3>{p.name}</h3>
-      <p className="price">{p.price} <s>{p.old}</s></p>
-      <a className="btn small full" href={wa}>Order on WhatsApp</a></div></article>)}</div>
-    <p className="note">*Prices illustrative — demo concept. Visit store for latest collection & prices.</p>
+function Home(ctx){
+ return <main>
+  <section className="hero">
+    <div className="hero-text"><p className="eyebrow">✦ Rajula's Premium Saree Destination</p>
+      <h1>Drape Yourself in <em>Timeless Elegance</em></h1>
+      <p>Banarasi, pure silk, bridal & festive sarees — shop online with cart, COD & UPI, or visit us in Rajula.</p>
+      <div className="cta"><a className="btn" href="#/shop">Shop Online</a><a className="btn ghost" href="#visit">Visit Store</a></div>
+      <div className="stats"><div><b>500+</b><span>Designs</span></div><div><b>COD</b><span>+ UPI</span></div><div><b>Home</b><span>Delivery</span></div></div>
+    </div>
+    <div className="hero-img"><img src={IMG[0]} alt="Premium red Banarasi saree"/><div className="badge">Bridal Edit<br/><b>From ₹4,999*</b></div></div>
   </section>
-
-  <section id="about" className="section split">
-    <img src="images/store.jpg" alt="Jalaram Selection saree store"/>
+  <div className="perks">{[['🚚','Home Delivery','Free above ₹9,999'],['💵','COD Available','Pay at your door'],['📱','UPI Payment','GPay / PhonePe / Paytm'],['↩️','Easy Exchange','Within 7 days*']].map(x=><div key={x[1]}><span>{x[0]}</span><div><b>{x[1]}</b><small>{x[2]}</small></div></div>)}</div>
+  <section className="section"><p className="eyebrow center">Curated For You</p><h2>Shop by Collection</h2>
+    <div className="grid4">{collections.map(c=><a className="cat" href={'#/shop/'+encodeURIComponent(c.name)} key={c.name}><img src={c.img} alt={c.name}/><div><h3>{c.name}</h3><p>{c.desc}</p><span>Shop Now →</span></div></a>)}</div></section>
+  <section className="section alt"><p className="eyebrow center">Handpicked Favourites</p><h2>Bestselling Sarees</h2>
+    <div className="grid4">{ctx.products.slice(0,8).map(p=><Card key={p.id} p={p} {...ctx}/>)}</div>
+    <p className="center-btn"><a className="btn" href="#/shop">View All Sarees</a></p>
+    <p className="note">*Prices illustrative — demo store.</p></section>
+  <section className="section split"><img src="images/store.jpg" alt="Jalaram Selection store"/>
     <div><p className="eyebrow">Our Story</p><h2 className="left">A Legacy of Grace, Woven in Rajula</h2>
-    <p>Jalaram Selection brings premium sarees to the heart of Rajula, Amreli — from bridal Banarasi and pure silk to everyday festive drapes. Every saree is chosen for its fabric, fall and fine zari detailing, so you look your best on your special day.</p>
-    <ul className="ticks"><li>Handpicked premium weaves</li><li>Bridal & festive specialists</li><li>Honest pricing, personal guidance</li><li>New designs every season</li></ul>
-    <a className="btn" href="#visit-us">Visit Our Store</a></div>
-  </section>
-
-  <section className="section alt"><p className="eyebrow center">Why Jalaram Selection</p><h2>The Premium Difference</h2>
-    <div className="grid4 why">
-      {[['✦','Premium Fabric','Pure silk & rich zari, checked piece by piece.'],['♡','Personal Styling','We help you pick the drape that suits you best.'],['₹','Honest Prices','Premium quality at fair, transparent prices.'],['⌂','In Your Town','Rajula ma j — no need to travel far for bridal shopping.']].map(x=><div className="why-card" key={x[1]}><span>{x[0]}</span><h3>{x[1]}</h3><p>{x[2]}</p></div>)}
-    </div></section>
-
-  <section id="reviews" className="section"><p className="eyebrow center">Customer Love</p><h2>What Our Customers Say</h2>
+    <p>Jalaram Selection brings premium sarees to the heart of Rajula, Amreli — from bridal Banarasi and pure silk to festive drapes, now with full online shopping.</p>
+    <ul className="ticks"><li>Handpicked premium weaves</li><li>Bridal & festive specialists</li><li>Online cart, COD & UPI checkout</li><li>New designs every season</li></ul>
+    <a className="btn" href="#/shop">Start Shopping</a></div></section>
+  <section className="section"><p className="eyebrow center">Customer Love</p><h2>What Our Customers Say</h2>
     <div className="grid3">{reviews.map(r=><blockquote key={r.name}><div className="stars">★★★★★</div><p>“{r.text}”</p><footer><b>{r.name}</b><span>{r.place}</span></footer></blockquote>)}</div></section>
-
-  <section className="banner"><img src="images/saree2.jpg" alt="Bridal saree"/><div><p className="eyebrow light">Wedding Season</p><h2 className="left light">Your Bridal Saree Awaits</h2><p>Book a personal bridal consultation at our Rajula store.</p><a className="btn gold" href={wa}>Chat on WhatsApp</a></div></section>
-
-  <section id="visit-us" className="section split">
+  <section className="banner"><img src={IMG[1]} alt="Bridal saree"/><div><p className="eyebrow light">Wedding Season</p><h2 className="left light">Your Bridal Saree Awaits</h2><p>Shop the bridal collection online today.</p><a className="btn gold" href="#/shop/Bridal%20Banarasi">Shop Bridal</a></div></section>
+  <section id="visit" className="section split">
     <div><p className="eyebrow">Visit Us</p><h2 className="left">Jalaram Selection</h2>
-    <p className="info">📍 Rajula, Amreli — 36550<br/>🕙 Open All Days<br/>💬 WhatsApp ordering available</p>
+    <p className="info">📍 Rajula, Amreli — 36550<br/>🕙 Open All Days<br/>🛍 Online ordering with home delivery</p>
     <a className="btn" href="https://www.google.com/maps/search/?api=1&query=Rajula+Amreli+Gujarat" target="_blank" rel="noreferrer">Get Directions</a></div>
     <iframe title="Rajula map" src="https://www.google.com/maps?q=Rajula,+Amreli,+Gujarat&output=embed" loading="lazy"></iframe>
   </section>
+ </main>
+}
 
-  <footer>
-    <div className="foot-grid">
-      <div><h3>Jalaram <em>Selection</em></h3><p>Premium saree store in Rajula, Amreli. Banarasi, silk, bridal & festive sarees.</p></div>
-      <div><h4>Collections</h4>{collections.map(c=><a href="#shop" key={c.name}>{c.name}</a>)}</div>
-      <div><h4>Quick Links</h4><a href="#about">About Us</a><a href="#reviews">Reviews</a><a href="#visit-us">Visit Us</a></div>
-      <div><h4>Store</h4><p>Rajula, Amreli — 36550<br/>Open All Days</p></div>
+function Shop(ctx){
+ const [q,setQ]=useState('');const [cat,setCat]=useState(ctx.initCat||'All');
+ const [color,setColor]=useState('All');const [max,setMax]=useState(15000);const [sort,setSort]=useState('featured');
+ useEffect(()=>setCat(ctx.initCat||'All'),[ctx.initCat]);
+ const cats=['All',...new Set(ctx.products.map(p=>p.cat))];
+ const colors=['All',...new Set(ctx.products.map(p=>p.color))];
+ let list=ctx.products.filter(p=>(cat==='All'||p.cat===cat)&&(color==='All'||p.color===color)&&p.price<=max&&
+   (p.name+' '+p.cat+' '+p.color+' '+p.fabric).toLowerCase().includes(q.toLowerCase()));
+ if(sort==='low')list=[...list].sort((a,b)=>a.price-b.price);
+ if(sort==='high')list=[...list].sort((a,b)=>b.price-a.price);
+ if(sort==='discount')list=[...list].sort((a,b)=>(1-b.price/b.old)-(1-a.price/a.old));
+ return <main className="page"><p className="eyebrow center">Jalaram Selection</p><h2>Shop Sarees</h2>
+  <div className="shop-tools">
+    <input className="search" placeholder="🔍 Search saree, silk, Banarasi, colour…" value={q} onChange={e=>setQ(e.target.value)}/>
+    <select value={sort} onChange={e=>setSort(e.target.value)}>
+      <option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option><option value="discount">Discount</option></select>
+  </div>
+  <div className="filters">{cats.map(c=><button key={c} className={cat===c?'active':''} onClick={()=>setCat(c)}>{c}</button>)}</div>
+  <div className="filter-row">
+    <label>Colour <select value={color} onChange={e=>setColor(e.target.value)}>{colors.map(c=><option key={c}>{c}</option>)}</select></label>
+    <label>Max price <b>{fmt(max)}</b><input type="range" min="4000" max="15000" step="500" value={max} onChange={e=>setMax(+e.target.value)}/></label>
+    <span className="count">{list.length} sarees</span>
+  </div>
+  {list.length?<div className="grid4">{list.map(p=><Card key={p.id} p={p} {...ctx}/>)}</div>
+   :<div className="empty">No sarees match your filters.<br/><button className="btn small" onClick={()=>{setQ('');setCat('All');setColor('All');setMax(15000)}}>Clear Filters</button></div>}
+  <p className="note">*Prices illustrative — demo store.</p></main>
+}
+
+function Product(ctx){
+ const p=ctx.products.find(x=>x.id===ctx.id);const [qty,setQty]=useState(1);
+ if(!p)return <main className="page"><div className="empty">Product not found. <a href="#/shop">Back to shop</a></div></main>;
+ const related=ctx.products.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+ const off=Math.round((1-p.price/p.old)*100);
+ return <main className="page"><p className="crumb"><a href="#/">Home</a> › <a href="#/shop">Shop</a> › {p.cat}</p>
+  <div className="pdp"><div className="pdp-img"><img src={p.img} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}</div>
+   <div><small className="cat-label">{p.cat}</small><h2 className="left pdp-title">{p.name}</h2>
+    <div className="stars">★★★★★ <span>4.9 (demo reviews)</span></div>
+    <p className="price big">{fmt(p.price)} <s>{fmt(p.old)}</s> <span className="off">{off}% off</span></p>
+    <p className="tax">Inclusive of all taxes • Prices illustrative</p>
+    <table className="spec"><tbody>
+      <tr><td>Fabric</td><td>{p.fabric}</td></tr><tr><td>Colour</td><td>{p.color}</td></tr>
+      <tr><td>Length</td><td>6.3 m with blouse piece</td></tr>
+      <tr><td>Stock</td><td>{p.stock>0?`In stock (${p.stock} pieces)`:'Out of stock'}</td></tr>
+      <tr><td>Delivery</td><td>Home delivery • COD & UPI available</td></tr></tbody></table>
+    <p className="desc">{p.desc}</p>
+    <div className="qty-row"><span>Quantity</span>
+      <div className="qty"><button onClick={()=>setQty(Math.max(1,qty-1))}>−</button><b>{qty}</b><button onClick={()=>setQty(Math.min(p.stock,qty+1))}>+</button></div></div>
+    <div className="cta"><button className="btn" onClick={()=>ctx.addCart(p,qty)}>🛍 Add to Cart</button>
+      <button className="btn gold" onClick={()=>{ctx.addCart(p,qty);ctx.go('#/checkout')}}>Buy Now</button>
+      <button className="btn ghost" onClick={()=>ctx.toggleWish(p.id)}>{ctx.wish.includes(p.id)?'♥ Wishlisted':'♡ Wishlist'}</button></div>
+    <div className="perks small">{['🚚 Free delivery above ₹9,999','💵 COD available','↩️ 7-day easy exchange*'].map(x=><span key={x}>{x}</span>)}</div>
+   </div></div>
+  {related.length>0&&<><h2 className="rel">You May Also Like</h2><div className="grid4">{related.map(x=><Card key={x.id} p={x} {...ctx}/>)}</div></>}
+ </main>
+}
+
+function Summary({subtotal}){
+ const delivery=subtotal===0?0:(subtotal>=9999?0:199);
+ return <div className="summary"><h3>Order Summary</h3>
+  <p><span>Subtotal</span><b>{fmt(subtotal)}</b></p>
+  <p><span>Delivery</span><b>{delivery?fmt(delivery):'FREE'}</b></p>
+  {delivery>0&&<p className="hint">Add {fmt(9999-subtotal)} more for free delivery</p>}
+  <p className="total"><span>Total</span><b>{fmt(subtotal+delivery)}</b></p></div>
+}
+
+function Cart(ctx){
+ if(!ctx.cartItems.length)return <main className="page"><h2>Your Cart</h2><div className="empty">🛍<br/>Your cart is empty.<br/><a className="btn" href="#/shop">Shop Sarees</a></div></main>;
+ const setQty=(id,q)=>ctx.setCart(c=>q<1?c.filter(x=>x.id!==id):c.map(x=>x.id===id?{...x,qty:q}:x));
+ return <main className="page"><h2>Your Cart ({ctx.cartItems.length})</h2><div className="cart-grid">
+  <div>{ctx.cartItems.map(x=><div className="cart-item" key={x.id}>
+    <img src={x.img} alt={x.name} onClick={()=>ctx.go('#/product/'+x.id)}/>
+    <div className="ci-body"><small>{x.cat}</small><h3>{x.name}</h3><p className="price">{fmt(x.price)} <s>{fmt(x.old)}</s></p>
+      <div className="qty"><button onClick={()=>setQty(x.id,x.qty-1)}>−</button><b>{x.qty}</b><button onClick={()=>setQty(x.id,Math.min(x.stock,x.qty+1))}>+</button></div></div>
+    <div className="ci-right"><b>{fmt(x.price*x.qty)}</b><button className="remove" onClick={()=>setQty(x.id,0)}>Remove</button></div>
+  </div>)}
+  <a href="#/shop" className="continue">← Continue shopping</a></div>
+  <div><Summary subtotal={ctx.subtotal}/><button className="btn full" onClick={()=>ctx.go('#/checkout')}>Proceed to Checkout →</button>
+  <p className="note">COD & UPI available • Demo checkout</p></div></div></main>
+}
+
+function Checkout(ctx){
+ const [f,setF]=useState({name:'',phone:'',address:'',city:'Rajula',pin:'',pay:'COD',upi:''});
+ const [err,setErr]=useState('');
+ if(!ctx.cartItems.length)return <main className="page"><div className="empty">Cart is empty. <a href="#/shop">Shop sarees</a></div></main>;
+ const delivery=ctx.subtotal>=9999?0:199,total=ctx.subtotal+delivery;
+ const place=e=>{e.preventDefault();
+   if(f.name.trim().length<3)return setErr('Please enter your full name.');
+   if(!/^[6-9]\d{9}$/.test(f.phone))return setErr('Please enter a valid 10-digit mobile number.');
+   if(f.address.trim().length<8)return setErr('Please enter your full delivery address.');
+   if(!/^\d{6}$/.test(f.pin))return setErr('Please enter a valid 6-digit PIN code.');
+   if(f.pay==='UPI'&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(f.upi))return setErr('Please enter a valid UPI ID (demo).');
+   const order={id:'JS'+(1004+ctx.orders.length),name:f.name,city:f.city,total,status:'Processing',
+     items:ctx.cartItems.map(x=>x.name+' ×'+x.qty).join(', '),pay:f.pay,date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+   ctx.setOrders(o=>[order,...o]);ctx.setLastOrder(order);ctx.setCart([]);ctx.go('#/confirm');};
+ const inp=(k,label,props={})=><label className="field">{label}<input value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})} {...props}/></label>;
+ return <main className="page"><h2>Checkout</h2><form className="cart-grid" onSubmit={place}>
+  <div className="form-card"><h3>Delivery Details</h3>
+    {inp('name','Full Name',{placeholder:'Your name'})}
+    {inp('phone','Mobile Number',{placeholder:'10-digit mobile',inputMode:'numeric',maxLength:10})}
+    {inp('address','Full Address',{placeholder:'House / street / area'})}
+    <div className="two">{inp('city','City')}{inp('pin','PIN Code',{placeholder:'365550',inputMode:'numeric',maxLength:6})}</div>
+    <h3>Payment Method</h3>
+    {[['COD','💵 Cash on Delivery','Pay when your saree arrives'],['UPI','📱 UPI Payment','GPay / PhonePe / Paytm (demo)']].map(x=>
+      <label className={'pay'+(f.pay===x[0]?' on':'')} key={x[0]}>
+        <input type="radio" name="pay" checked={f.pay===x[0]} onChange={()=>setF({...f,pay:x[0]})}/>
+        <span><b>{x[1]}</b><small>{x[2]}</small></span></label>)}
+    {f.pay==='UPI'&&inp('upi','Your UPI ID',{placeholder:'name@okhdfcbank'})}
+    {err&&<p className="err">{err}</p>}
+  </div>
+  <div><Summary subtotal={ctx.subtotal}/>
+    <div className="summary items-mini">{ctx.cartItems.map(x=><p key={x.id}><span>{x.name} ×{x.qty}</span><b>{fmt(x.price*x.qty)}</b></p>)}</div>
+    <button className="btn full" type="submit">Place Order • {fmt(total)}</button>
+    <p className="note">Demo checkout — no real payment is taken.</p></div>
+ </form></main>
+}
+
+function Confirm(ctx){
+ const o=ctx.lastOrder||ctx.orders[0];
+ return <main className="page"><div className="confirm">
+  <div className="check">✓</div><h2>Order Placed Successfully!</h2>
+  <p>Thank you for shopping at <b>Jalaram Selection</b>.{o&&<> Your order <b>#{o.id}</b> is confirmed.</>}</p>
+  {o&&<div className="summary"><p><span>Order ID</span><b>#{o.id}</b></p><p><span>Items</span><b>{o.items}</b></p>
+   <p><span>Payment</span><b>{o.pay==='COD'?'Cash on Delivery':'UPI'}</b></p>
+   <p className="total"><span>{o.pay==='COD'?'Pay on delivery':'Total paid (demo)'}</span><b>{fmt(o.total)}</b></p>
+   <p><span>Delivery to</span><b>{o.name}, {o.city}</b></p></div>}
+  <p className="note">We will call to confirm your order. Demo store — no real order is processed.</p>
+  <a className="btn" href="#/shop">Continue Shopping</a></div></main>
+}
+
+function Wishlist(ctx){
+ const list=ctx.products.filter(p=>ctx.wish.includes(p.id));
+ return <main className="page"><h2>My Wishlist ({list.length})</h2>
+  {list.length?<div className="grid4">{list.map(p=><Card key={p.id} p={p} {...ctx}/>)}</div>
+  :<div className="empty">♡<br/>No sarees saved yet.<br/><a className="btn" href="#/shop">Explore Sarees</a></div>}</main>
+}
+
+function Admin(ctx){
+ const [tab,setTab]=useState('dashboard');
+ const [form,setForm]=useState({name:'',cat:'Festive Edit',price:'',old:'',stock:'10',color:'Red',fabric:'Soft Silk'});
+ const revenue=ctx.orders.reduce((s,o)=>s+o.total,0);
+ const upd=(id,k,v)=>ctx.setProducts(ps=>ps.map(p=>p.id===id?{...p,[k]:k==='name'?v:+v}:p));
+ const add=e=>{e.preventDefault();if(!form.name||!form.price)return;
+   const id=Math.max(0,...ctx.products.map(p=>p.id))+1;
+   ctx.setProducts(ps=>[{id,...form,price:+form.price,old:+form.old||Math.round(form.price*1.35),stock:+form.stock,
+     img:IMG[id%IMG.length],tag:'New Arrival',desc:'Premium saree from Jalaram Selection, Rajula.'},...ps]);
+   setForm({...form,name:'',price:'',old:''});ctx.say('Product added ✦');};
+ return <main className="page admin"><p className="eyebrow center">Store Owner</p><h2>Admin Panel <span className="demo-badge">DEMO</span></h2>
+  <div className="filters">{['dashboard','products','orders'].map(t=><button key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t[0].toUpperCase()+t.slice(1)}</button>)}</div>
+  {tab==='dashboard'&&<><div className="stat-grid">
+    {[['Total Orders',ctx.orders.length],['Revenue (demo)',fmt(revenue)],['Products Live',ctx.products.length],
+      ['Low Stock',ctx.products.filter(p=>p.stock<=5).length]].map(x=><div className="stat-card" key={x[0]}><b>{x[1]}</b><span>{x[0]}</span></div>)}
     </div>
-    <p className="copy">© {new Date().getFullYear()} Jalaram Selection, Rajula. Demo concept • Prices illustrative.</p>
-  </footer>
-  <a className="wa-float" href={wa} aria-label="WhatsApp">💬</a>
- </div>
+    <h3 className="admin-h">Recent Orders</h3><OrderTable ctx={ctx} limit={5}/></>}
+  {tab==='products'&&<><form className="form-card add-form" onSubmit={add}><h3>Add New Saree</h3>
+    <div className="two"><label className="field">Name<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Saree name"/></label>
+    <label className="field">Collection<select value={form.cat} onChange={e=>setForm({...form,cat:e.target.value})}>{collections.map(c=><option key={c.name}>{c.name}</option>)}</select></label></div>
+    <div className="two"><label className="field">Price ₹<input type="number" value={form.price} onChange={e=>setForm({...form,price:e.target.value})}/></label>
+    <label className="field">MRP ₹<input type="number" value={form.old} onChange={e=>setForm({...form,old:e.target.value})}/></label></div>
+    <button className="btn small">+ Add Product</button></form>
+    <div className="table-wrap"><table className="admin-table"><thead><tr><th>Saree</th><th>Collection</th><th>Price ₹</th><th>Stock</th><th></th></tr></thead>
+    <tbody>{ctx.products.map(p=><tr key={p.id}><td><div className="t-prod"><img src={p.img} alt=""/><span>{p.name}</span></div></td>
+      <td>{p.cat}</td><td><input type="number" value={p.price} onChange={e=>upd(p.id,'price',e.target.value)}/></td>
+      <td><input type="number" value={p.stock} onChange={e=>upd(p.id,'stock',e.target.value)}/></td>
+      <td><button className="remove" onClick={()=>{ctx.setProducts(ps=>ps.filter(x=>x.id!==p.id));ctx.say('Product removed')}}>Delete</button></td></tr>)}</tbody></table></div>
+    <p className="note">Price/stock edits save instantly and reflect in the shop (demo, stored in browser).</p></>}
+  {tab==='orders'&&<OrderTable ctx={ctx}/>}
+ </main>
+}
+function OrderTable({ctx,limit}){
+ const list=limit?ctx.orders.slice(0,limit):ctx.orders;
+ return <div className="table-wrap"><table className="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody>{list.map(o=><tr key={o.id}><td><b>#{o.id}</b><br/><small>{o.date}</small></td><td>{o.name}<br/><small>{o.city}</small></td>
+   <td className="t-items">{o.items}</td><td>{o.pay}</td><td><b>{fmt(o.total)}</b></td>
+   <td><select className={'status s-'+o.status} value={o.status}
+     onChange={e=>ctx.setOrders(os=>os.map(x=>x.id===o.id?{...x,status:e.target.value}:x))}>
+     {['Processing','Shipped','Delivered','Cancelled'].map(s=><option key={s}>{s}</option>)}</select></td></tr>)}</tbody></table></div>
 }
 createRoot(document.getElementById('root')).render(<App/>);
