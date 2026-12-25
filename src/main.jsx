@@ -143,7 +143,7 @@ function App(){
  return <div>
   <div className="topbar">✦ Free delivery on orders above ₹9,999 &nbsp;•&nbsp; COD & UPI available ✦</div>
   <header>
-    <a className="logo" href="#/"><span className="mark">જ</span><span>Jalaram <em>Selection</em><small>PREMIUM SAREE STORE • RAJULA</small></span></a>
+    <a className="logo" href="#/"><img className="logo-img" src="images/logo.jpg" alt="Jalaram Selection logo"/><span>Jalaram <em>Selection</em><small>PREMIUM SAREE STORE • RAJULA</small></span></a>
     <nav className={'main-nav'+(menu?' open':'')} onClick={()=>setMenu(false)}>
       <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/Bridal%20Banarasi">Bridal</a><a href="#/wishlist">Wishlist</a><a href="#/admin">Admin Demo</a>
     </nav>
@@ -160,7 +160,7 @@ function App(){
       <div><h3>Jalaram <em>Selection</em></h3><p>Premium saree store in Rajula, Amreli. Banarasi, silk, bridal & festive sarees — now shop online.</p></div>
       <div><h4>Collections</h4>{collections.map(c=><a href={'#/shop/'+encodeURIComponent(c.name)} key={c.name}>{c.name}</a>)}</div>
       <div><h4>Shop</h4><a href="#/shop">All Sarees</a><a href="#/cart">My Cart</a><a href="#/wishlist">Wishlist</a><a href="#/admin">Admin Demo</a></div>
-      <div><h4>Store</h4><p>Rajula, Amreli — 36550<br/>Open All Days<br/>COD • UPI • Home Delivery</p></div>
+      <div><h4>Store</h4><p>Jawahar Road, Rajula, Amreli — 36550<br/>Open All Days<br/>COD • UPI • Home Delivery</p></div>
     </div>
     <p className="copy">© {new Date().getFullYear()} Jalaram Selection, Rajula. Demo store • Prices illustrative.</p>
   </footer>
@@ -219,9 +219,9 @@ function Home(ctx){
   <section className="banner"><img src={IMG[1]} alt="Bridal saree"/><div><p className="eyebrow light">Wedding Season</p><h2 className="left light">Your Bridal Saree Awaits</h2><p>Shop the bridal collection online today.</p><a className="btn gold" href="#/shop/Bridal%20Banarasi">Shop Bridal</a></div></section>
   <section id="visit" className="section split">
     <div><p className="eyebrow">Visit Us</p><h2 className="left">Jalaram Selection</h2>
-    <p className="info"><span className="info-line">{Ic.pin} Rajula, Amreli — 36550</span><span className="info-line">{Ic.clock} Open All Days</span><span className="info-line">{Ic.truck} Online ordering with home delivery</span></p>
-    <a className="btn" href="https://www.google.com/maps/search/?api=1&query=Rajula+Amreli+Gujarat" target="_blank" rel="noreferrer">Get Directions</a></div>
-    <iframe title="Rajula map" src="https://www.google.com/maps?q=Rajula,+Amreli,+Gujarat&output=embed" loading="lazy"></iframe>
+    <p className="info"><span className="info-line">{Ic.pin} Jawahar Road, Rajula, Amreli — 36550</span><span className="info-line">{Ic.clock} Open All Days</span><span className="info-line">{Ic.truck} Online ordering with home delivery</span></p>
+    <a className="btn" href="https://www.google.com/maps/search/?api=1&query=Jawahar+Road+Rajula+Amreli+Gujarat" target="_blank" rel="noreferrer">Get Directions</a></div>
+    <iframe title="Rajula map" src="https://www.google.com/maps?q=Jawahar+Road,+Rajula,+Amreli,+Gujarat&output=embed" loading="lazy"></iframe>
   </section>
  </main>
 }
@@ -439,7 +439,7 @@ function Admin(ctx){
    ['customers',Ic.users,'Customers'],['insights',Ic.sparkle,'Insights']];
  return <div className="admin">
    <aside className="admin-side">
-    <div className="admin-brand"><span className="mark">J</span><div><b>Jalaram Selection</b><small>ADMIN PANEL DEMO</small></div></div>
+    <div className="admin-brand"><img className="logo-img" src="images/logo.jpg" alt="Jalaram Selection logo"/><div><b>Jalaram Selection</b><small>ADMIN PANEL DEMO</small></div></div>
     <nav className="admin-tabs">{tabs.map(t=><button key={t[0]} className={tab===t[0]?'active':''}
     onClick={()=>setTab(t[0])}>{t[1]}<span>{t[2]}</span>{t[0]==='orders'&&pending.length>0&&<b className="tab-badge">{pending.length}</b>}</button>)}</nav>
     <a className="admin-viewstore" href="#/">← View Website</a>
