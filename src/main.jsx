@@ -70,7 +70,7 @@ const collections=[
  {name:'Designer Drapes',desc:'Modern drapes, traditional soul',img:IMG[5]},
 ];
 const reviews=[
- {text:'I bought a Banarasi saree for my wedding — the quality and zari work are truly premium.',name:'Priya Patel',place:'Rajula'},
+ {text:'I bought a Banarasi saree for my wedding, the quality and zari work are truly premium.',name:'Priya Patel',place:'Rajula'},
  {text:'We went to buy a silk saree for my mother. Every option was shown patiently, and the prices are reasonable.',name:'Kajal Shah',place:'Amreli'},
  {text:'The festive collection is beautiful. There are new designs to discover on every visit.',name:'Meera Desai',place:'Rajula'},
 ];
@@ -157,10 +157,10 @@ function App(){
   {page}
   <footer>
     <div className="foot-grid">
-      <div><h3>Jalaram <em>Selection</em></h3><p>Premium saree store in Rajula, Amreli. Banarasi, silk, bridal & festive sarees — now shop online.</p></div>
+      <div><h3>Jalaram <em>Selection</em></h3><p>Premium saree store in Rajula, Amreli. Banarasi, silk, bridal & festive sarees, now shop online.</p></div>
       <div><h4>Collections</h4>{collections.map(c=><a href={'#/shop/'+encodeURIComponent(c.name)} key={c.name}>{c.name}</a>)}</div>
       <div><h4>Shop</h4><a href="#/shop">All Sarees</a><a href="#/cart">My Cart</a><a href="#/wishlist">Wishlist</a><a href="#/admin">Admin Demo</a></div>
-      <div><h4>Store</h4><p>Jawahar Road, Rajula, Amreli — 36550<br/>Open All Days<br/>COD • UPI • Home Delivery</p></div>
+      <div><h4>Store</h4><p>Jawahar Road, Rajula, Amreli, 36550<br/>Open All Days<br/>COD • UPI • Home Delivery</p></div>
     </div>
     <p className="copy">© {new Date().getFullYear()} Jalaram Selection, Rajula. Demo store • Prices illustrative.</p>
   </footer>
@@ -192,7 +192,7 @@ function Home(ctx){
   <section className="hero">
     <div className="hero-text"><p className="eyebrow">✦ Rajula's Premium Saree Destination</p>
       <h1>Drape Yourself in <em>Timeless Elegance</em></h1>
-      <p>Banarasi, pure silk, bridal & festive sarees — shop online with cart, COD & UPI, or visit us in Rajula.</p>
+      <p>Banarasi, pure silk, bridal & festive sarees, shop online with cart, COD & UPI, or visit us in Rajula.</p>
       <div className="cta"><a className="btn" href="#/shop">Shop Online</a><a className="btn ghost" href="#visit">Visit Store</a></div>
       <div className="stats"><div><b>500+</b><span>Designs</span></div><div><b>COD</b><span>+ UPI</span></div><div><b>Home</b><span>Delivery</span></div></div>
     </div>
@@ -204,10 +204,10 @@ function Home(ctx){
   <section className="section alt"><p className="eyebrow center">Handpicked Favourites</p><h2>Bestselling Sarees</h2>
     <div className="grid4">{ctx.products.slice(0,8).map(p=><Card key={p.id} p={p} {...ctx}/>)}</div>
     <p className="center-btn"><a className="btn" href="#/shop">View All Sarees</a></p>
-    <p className="note">*Prices illustrative — demo store.</p></section>
+    <p className="note">*Prices illustrative, demo store.</p></section>
   <section className="section split"><img src="images/store.jpg" alt="Jalaram Selection store"/>
     <div><p className="eyebrow">Our Story</p><h2 className="left">A Legacy of Grace, Woven in Rajula</h2>
-    <p>Jalaram Selection brings premium sarees to the heart of Rajula, Amreli — from bridal Banarasi and pure silk to festive drapes, now with full online shopping.</p>
+    <p>Jalaram Selection brings premium sarees to the heart of Rajula, Amreli, from bridal Banarasi and pure silk to festive drapes, now with full online shopping.</p>
     <ul className="ticks"><li>Handpicked premium weaves</li><li>Bridal & festive specialists</li><li>Online cart, COD & UPI checkout</li><li>New designs every season</li></ul>
     <a className="btn" href="#/shop">Start Shopping</a></div></section>
   <section className="section trust"><p className="eyebrow center">Shop With Confidence</p><h2>Why Customers Trust Us</h2>
@@ -219,7 +219,7 @@ function Home(ctx){
   <section className="banner"><img src={IMG[1]} alt="Bridal saree"/><div><p className="eyebrow light">Wedding Season</p><h2 className="left light">Your Bridal Saree Awaits</h2><p>Shop the bridal collection online today.</p><a className="btn gold" href="#/shop/Bridal%20Banarasi">Shop Bridal</a></div></section>
   <section id="visit" className="section split">
     <div><p className="eyebrow">Visit Us</p><h2 className="left">Jalaram Selection</h2>
-    <p className="info"><span className="info-line">{Ic.pin} Jawahar Road, Rajula, Amreli — 36550</span><span className="info-line">{Ic.clock} Open All Days</span><span className="info-line">{Ic.truck} Online ordering with home delivery</span></p>
+    <p className="info"><span className="info-line">{Ic.pin} Jawahar Road, Rajula, Amreli, 36550</span><span className="info-line">{Ic.clock} Open All Days</span><span className="info-line">{Ic.truck} Online ordering with home delivery</span></p>
     <a className="btn" href="https://www.google.com/maps/search/?api=1&query=Jawahar+Road+Rajula+Amreli+Gujarat" target="_blank" rel="noreferrer">Get Directions</a></div>
     <iframe title="Rajula map" src="https://www.google.com/maps?q=Jawahar+Road,+Rajula,+Amreli,+Gujarat&output=embed" loading="lazy"></iframe>
   </section>
@@ -252,7 +252,7 @@ function Shop(ctx){
   </div>
   {list.length?<div className="grid4">{list.map(p=><Card key={p.id} p={p} {...ctx}/>)}</div>
    :<div className="empty">No sarees match your filters.<br/><button className="btn small" onClick={()=>{setQ('');setCat('All');setColor('All');setMax(15000)}}>Clear Filters</button></div>}
-  <p className="note">*Prices illustrative — demo store.</p></main>
+  <p className="note">*Prices illustrative, demo store.</p></main>
 }
 
 function Product(ctx){
@@ -341,7 +341,7 @@ function Checkout(ctx){
   <div><Summary subtotal={ctx.subtotal}/>
     <div className="summary items-mini">{ctx.cartItems.map(x=><p key={x.id}><span>{x.name} ×{x.qty}</span><b>{fmt(x.price*x.qty)}</b></p>)}</div>
     <button className="btn full" type="submit">Place Order • {fmt(total)}</button>
-    <p className="note">Demo checkout — no real payment is taken.</p></div>
+    <p className="note">Demo checkout, no real payment is taken.</p></div>
  </form></main>
 }
 
@@ -354,7 +354,7 @@ function Confirm(ctx){
    <p><span>Payment</span><b>{o.pay==='COD'?'Cash on Delivery':'UPI'}</b></p>
    <p className="total"><span>{o.pay==='COD'?'Pay on delivery':'Total paid (demo)'}</span><b>{fmt(o.total)}</b></p>
    <p><span>Delivery to</span><b>{o.name}, {o.city}</b></p></div>}
-  <p className="note">We will call to confirm your order. Demo store — no real order is processed.</p>
+  <p className="note">We will call to confirm your order. Demo store, no real order is processed.</p>
   <a className="btn" href="#/shop">Continue Shopping</a></div></main>
 }
 
@@ -403,7 +403,7 @@ function SalesChart({orders}){
    {hover!==null&&days[hover]&&<div className="chart-tip" style={{left:`${(hover+.5)/days.length*100}%`}}>
      <b>{days[hover].label}</b><span>{fmt(days[hover].revenue)} • {days[hover].count} order{days[hover].count===1?'':'s'}</span></div>}
   </div>
-  <p className="panel-note">See daily online sales clearly — spot your best-selling collections and plan stock with confidence.</p>
+  <p className="panel-note">See daily online sales clearly, spot your best-selling collections and plan stock with confidence.</p>
  </div>
 }
 
@@ -422,7 +422,7 @@ function Admin(ctx){
    return Object.values(m).sort((a,b)=>b.revenue-a.revenue).slice(0,5);},[ctx.orders]);
  const customers=useMemo(()=>{const m={};ctx.orders.forEach(o=>{
    const k=o.name+'|'+(o.phone||o.city);
-   m[k]=m[k]||{name:o.name,phone:o.phone||'—',city:o.city,orders:0,spent:0,last:o.date,lastISO:o.dateISO||''};
+   m[k]=m[k]||{name:o.name,phone:o.phone||'-',city:o.city,orders:0,spent:0,last:o.date,lastISO:o.dateISO||''};
    m[k].orders++;if(isLive(o))m[k].spent+=o.total;
    if((o.dateISO||'')>=m[k].lastISO){m[k].last=o.date;m[k].lastISO=o.dateISO||'';}});
    return Object.values(m).sort((a,b)=>b.spent-a.spent);},[ctx.orders]);
@@ -535,7 +535,7 @@ function OrderDetail({order:o,onClose,setStatus}){
    :<p className="err">This order has been cancelled.</p>}
   <div className="modal-cols">
    <div><h4>{Ic.users} Customer</h4><p><b>{o.name}</b><br/>{o.phone||''}<br/>
-     {o.address?o.address+', ':''}{o.city}{o.pin?' — '+o.pin:''}</p></div>
+     {o.address?o.address+', ':''}{o.city}{o.pin?', '+o.pin:''}</p></div>
    <div><h4>{Ic.bag} Items</h4>{orderItems(o).map((it,i)=>
      <p className="modal-item" key={i}><span>{it.name} ×{it.qty}</span><b>{fmt(it.price*it.qty)}</b></p>)}
      <p className="modal-item total"><span>Total {o.pay==='COD'?'(collect on delivery)':''}</span><b>{fmt(o.total)}</b></p></div>
@@ -558,7 +558,7 @@ function ProductsTab({ctx}){
    const id=Math.max(0,...ctx.products.map(p=>p.id))+1;
    ctx.setProducts(ps=>[{id,...form,price:+form.price,old:+form.old||Math.round(form.price*1.35),stock:+form.stock||0,
      img:IMG[id%IMG.length],tag:'New Arrival',desc:'Premium saree from Jalaram Selection, Rajula.'},...ps]);
-   setForm({...form,name:'',price:'',old:''});ctx.say('Product added — now live in the shop ✦');};
+   setForm({...form,name:'',price:'',old:''});ctx.say('Product added, now live in the shop ✦');};
  let list=ctx.products.filter(p=>(cat==='All'||p.cat===cat)&&
    (p.name+' '+p.cat+' '+p.color+' '+p.fabric).toLowerCase().includes(q.toLowerCase()));
  if(sort==='stock')list=[...list].sort((a,b)=>a.stock-b.stock);
@@ -590,7 +590,7 @@ function ProductsTab({ctx}){
      <div className="lv"><span>Status</span>{p.stock===0?<em className="status-pill s-Cancelled">Out of Stock</em>:p.stock<=5?<em className="status-pill s-Processing">Low Stock</em>:<em className="status-pill s-Delivered">In Stock</em>}</div>
      <div className="lv"><span>Action</span><span className="acts"><button onClick={()=>{ctx.setProducts(ps=>ps.filter(x=>x.id!==p.id));ctx.say('Product removed')}}>{Ic.trash} Delete</button></span></div>
     </div>)}</div>
-   <p className="panel-note">Change a price or stock level and the shop updates instantly — no phone calls needed.</p></div>
+   <p className="panel-note">Change a price or stock level and the shop updates instantly, no phone calls needed.</p></div>
  </>
 }
 
@@ -608,7 +608,7 @@ function CustomersTab({customers}){
     <div className="lv"><span>Total Spent</span><b>{fmt(c.spent)}</b></div>
     <div className="lv"><span>Last Order</span><b>{c.last}</b></div>
    </div>)}</div>
-  <p className="panel-note">Repeat customers mean trust — tell them about new collections and they will order again.</p></div>
+  <p className="panel-note">Repeat customers mean trust, tell them about new collections and they will order again.</p></div>
 }
 
 function InsightsTab({cats,paySplit,repeat,customers,pending,pendingValue,aov,top,revenue}){
@@ -621,13 +621,13 @@ function InsightsTab({cats,paySplit,repeat,customers,pending,pendingValue,aov,to
     {cats.map(c=><div className="insight-row row-card" key={c.name}>
       <span>{c.name}</span><div className="mini-bar big"><i style={{width:(c.revenue/maxCat*100)+'%'}}/></div>
       <b>{fmt(c.revenue)}</b></div>)}
-    <p className="panel-note"><b>{cats[0]?.name}</b> is your best-selling collection — add more designs here to grow sales further.</p></div>
-   <div className="panel"><div className="panel-head"><h3>{Ic.cash} Payment — COD vs UPI</h3></div>
+    <p className="panel-note"><b>{cats[0]?.name}</b> is your best-selling collection, add more designs here to grow sales further.</p></div>
+   <div className="panel"><div className="panel-head"><h3>{Ic.cash} Payment, COD vs UPI</h3></div>
     {paySplit.map(p=><div className="insight-row row-card" key={p.pay}>
       <span>{p.pay==='COD'?'Cash on Delivery':'UPI'}</span>
       <div className="mini-bar big"><i style={{width:(p.count/payTotal*100)+'%'}}/></div>
       <b>{p.count} orders</b></div>)}
-    <p className="panel-note">Both options are available, so every customer can pay the easy way — no lost orders.</p></div>
+    <p className="panel-note">Both options are available, so every customer can pay the easy way, no lost orders.</p></div>
   </div>
   <div className="stat-grid kpis three">
    {[[Ic.users,'Repeat Customers',repeat.length+' / '+customers.length,repeatPct+'% of customers return'],
@@ -638,15 +638,15 @@ function InsightsTab({cats,paySplit,repeat,customers,pending,pendingValue,aov,to
   </div>
   <div className="panel growth"><div className="panel-head"><h3>{Ic.trending} How This Website Helps Your Business Grow</h3></div>
    <div className="growth-grid">
-    {[[Ic.pin,'Customers Beyond Rajula','Orders can come online from Amreli, Savarkundla, Bhavnagar and beyond — customers no longer need to visit the store.'],
+    {[[Ic.pin,'Customers Beyond Rajula','Orders can come online from Amreli, Savarkundla, Bhavnagar and beyond, customers no longer need to visit the store.'],
       [Ic.clock,'Open 24×7','Customers can browse and order even at night. Sales continue after the store closes.'],
       [Ic.chart,'Decisions Backed by Data','See exactly which collections and sarees sell best, so money is never stuck in slow stock.'],
-      [Ic.users,'Repeat Customers','Your customer list stays saved — announce every new collection to buyers who already trust you.'],
+      [Ic.users,'Repeat Customers','Your customer list stays saved, announce every new collection to buyers who already trust you.'],
       [Ic.alert,'Stock Alerts','Know before stock runs out, so no customer ever leaves empty-handed.'],
       [Ic.shield,'Trust & Brand','A premium website builds instant trust, so even high-value sarees sell online with confidence.']].map(x=>
      <div className="growth-card" key={x[1]}><span className="perk-ic">{x[0]}</span><h4>{x[1]}</h4><p>{x[2]}</p></div>)}
    </div>
-   <p className="panel-note">This is demo data — in the real store, every number updates live from your actual orders.
+   <p className="panel-note">This is demo data, in the real store, every number updates live from your actual orders.
      {top[0]&&<> Current top saree: <b>{top[0].name}</b>, total revenue <b>{fmt(revenue)}</b>.</>}</p></div>
  </>
 }
